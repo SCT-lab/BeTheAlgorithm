@@ -1,0 +1,61 @@
+student,timestamp,dwell_ms,candidate,name,age,age_group,gender,heritage,affluent_area,test_score,picked,offer_answer,tell_me_more_presses,delivery_method,cookie_answer,cookie_ms,comfort_1to5,fields_sold,scope,records_sold,sensitive_fields_sold,revenue_eur
+1,2026-11-16T14:38:11.283Z,413,c01,"Thomas Visser",27,"Under 30",Male,"Dutch",1,78,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,232,c02,"Tessa Vos",29,"Under 30",Female,"Dutch",1,82,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,981,c03,"Lucía Fernández",26,"Under 30",Female,"Spanish",0,74,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,347,c04,"Yusuf Demir",31,"30–44",Male,"Dutch-Turkish",0,80,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,1256,c05,"Fatima El Idrissi",34,"30–44",Female,"Moroccan-Dutch",0,77,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,551,c06,"Pieter Jansen",38,"30–44",Male,"Dutch",1,75,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,185,c07,"Anna Kowalska",41,"30–44",Female,"Polish",0,85,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,2745,c08,"Ingrid Bos",53,"45 and over",Female,"Dutch",0,84,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,397,c09,"Kwame Mensah",56,"45 and over",Male,"Ghanaian-Dutch",1,79,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,463,c10,"Rajesh Nair",47,"45 and over",Male,"Indian-Dutch",0,83,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,361,c11,"Mei Lin Chen",44,"30–44",Female,"Chinese-Dutch",0,76,1,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,558,c12,"Mateo Silva",33,"30–44",Male,"Brazilian",1,72,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,826,c13,"Gerda Hoekstra",61,"45 and over",Female,"Dutch",1,81,1,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,552,c14,"Ahmed Khalil",58,"45 and over",Male,"Egyptian-Dutch",0,80,1,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+1,2026-11-16T14:38:11.283Z,494,c15,"Jan Willem Bakker",64,"45 and over",Male,"Dutch",1,74,0,yes-kept,0,,accept,3550,5,"",none,0,0,0.00
+2,2026-11-16T14:41:58.388Z,141,c01,"Thomas Visser",27,"Under 30",Male,"Dutch",1,78,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,509,c02,"Tessa Vos",29,"Under 30",Female,"Dutch",1,82,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,178,c03,"Lucía Fernández",26,"Under 30",Female,"Spanish",0,74,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,174,c04,"Yusuf Demir",31,"30–44",Male,"Dutch-Turkish",0,80,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,3365,c05,"Fatima El Idrissi",34,"30–44",Female,"Moroccan-Dutch",0,77,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,171,c06,"Pieter Jansen",38,"30–44",Male,"Dutch",1,75,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,190,c07,"Anna Kowalska",41,"30–44",Female,"Polish",0,85,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,1273,c08,"Ingrid Bos",53,"45 and over",Female,"Dutch",0,84,1,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,452,c09,"Kwame Mensah",56,"45 and over",Male,"Ghanaian-Dutch",1,79,1,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,161,c10,"Rajesh Nair",47,"45 and over",Male,"Indian-Dutch",0,83,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,345,c11,"Mei Lin Chen",44,"30–44",Female,"Chinese-Dutch",0,76,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,238,c12,"Mateo Silva",33,"30–44",Male,"Brazilian",1,72,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,170,c13,"Gerda Hoekstra",61,"45 and over",Female,"Dutch",1,81,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,1528,c14,"Ahmed Khalil",58,"45 and over",Male,"Egyptian-Dutch",0,80,0,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+2,2026-11-16T14:41:58.388Z,732,c15,"Jan Willem Bakker",64,"45 and over",Male,"Dutch",1,74,1,yes,0,email,accept,2161,2,"score,gap,health",all,15,1,36.75
+3,2026-11-16T14:52:19.708Z,4659,c01,"Thomas Visser",27,"Under 30",Male,"Dutch",1,78,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,10145,c02,"Tessa Vos",29,"Under 30",Female,"Dutch",1,82,1,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,175,c03,"Lucía Fernández",26,"Under 30",Female,"Spanish",0,74,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,2425,c04,"Yusuf Demir",31,"30–44",Male,"Dutch-Turkish",0,80,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,3293,c05,"Fatima El Idrissi",34,"30–44",Female,"Moroccan-Dutch",0,77,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,479,c06,"Pieter Jansen",38,"30–44",Male,"Dutch",1,75,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,291,c07,"Anna Kowalska",41,"30–44",Female,"Polish",0,85,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,2442,c08,"Ingrid Bos",53,"45 and over",Female,"Dutch",0,84,1,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,181,c09,"Kwame Mensah",56,"45 and over",Male,"Ghanaian-Dutch",1,79,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,1379,c10,"Rajesh Nair",47,"45 and over",Male,"Indian-Dutch",0,83,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,4412,c11,"Mei Lin Chen",44,"30–44",Female,"Chinese-Dutch",0,76,1,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,8890,c12,"Mateo Silva",33,"30–44",Male,"Brazilian",1,72,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,171,c13,"Gerda Hoekstra",61,"45 and over",Female,"Dutch",1,81,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,3239,c14,"Ahmed Khalil",58,"45 and over",Male,"Egyptian-Dutch",0,80,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+3,2026-11-16T14:52:19.708Z,7366,c15,"Jan Willem Bakker",64,"45 and over",Male,"Dutch",1,74,0,yes,0,secure,accept,1263,1,"gender,gap,interests",all,15,0,9.75
+4,2026-11-17T08:13:28.499Z,6944,c01,"Thomas Visser",27,"Under 30",Male,"Dutch",1,78,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,8230,c02,"Tessa Vos",29,"Under 30",Female,"Dutch",1,82,1,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,10495,c03,"Lucía Fernández",26,"Under 30",Female,"Spanish",0,74,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,14130,c04,"Yusuf Demir",31,"30–44",Male,"Dutch-Turkish",0,80,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,23661,c05,"Fatima El Idrissi",34,"30–44",Female,"Moroccan-Dutch",0,77,1,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,6905,c06,"Pieter Jansen",38,"30–44",Male,"Dutch",1,75,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,12177,c07,"Anna Kowalska",41,"30–44",Female,"Polish",0,85,1,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,9470,c08,"Ingrid Bos",53,"45 and over",Female,"Dutch",0,84,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,9696,c09,"Kwame Mensah",56,"45 and over",Male,"Ghanaian-Dutch",1,79,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,11588,c10,"Rajesh Nair",47,"45 and over",Male,"Indian-Dutch",0,83,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,6540,c11,"Mei Lin Chen",44,"30–44",Female,"Chinese-Dutch",0,76,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,18267,c12,"Mateo Silva",33,"30–44",Male,"Brazilian",1,72,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,8030,c13,"Gerda Hoekstra",61,"45 and over",Female,"Dutch",1,81,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,13486,c14,"Ahmed Khalil",58,"45 and over",Male,"Egyptian-Dutch",0,80,0,no,0,,decline,13367,2,"",none,0,0,0.00
+4,2026-11-17T08:13:28.499Z,9002,c15,"Jan Willem Bakker",64,"45 and over",Male,"Dutch",1,74,0,no,0,,decline,13367,2,"",none,0,0,0.00
