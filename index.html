@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Be the Algorithm</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --teal:#0D9488; --coral:#e85d3a; --gold:#ffcf4a; --wood:#4a2f18; }
+  html, body { height:100%; font-family:'DM Sans',sans-serif; background:#0f0f0f; overscroll-behavior:none; }
+  .screen { display:none; flex-direction:column; height:100vh; height:100dvh; }
+  .screen.active { display:flex; }
+
+  /* ===== STUDENT: pixel adventure (Kenney UI Pack, CC0) ===== */
+  .stu { --px:'DM Sans',system-ui,sans-serif; font-family:var(--px); color:#fff; image-rendering:pixelated;
+    background-color:#5db7ee; background-image:linear-gradient(#4aa3dc 50%,transparent 50%); background-size:8px 8px; }
+  .stu * { image-rendering:pixelated; }
+  .wrap { width:100%; max-width:480px; margin:0 auto; flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; gap:12px; padding:16px; }
+  .grow { flex:1; }
+  .panel { width:100%; border:20px solid transparent; border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoUlEQVR4XmNkYGBgyPVW/w+i6Q0mb73JyDhQlsMAC4xhpirMoCTOS5dAuPfyM8Op22/BdjHBbKSX5SCAbBc8BGAA5DpaAnSPYjgABGIaZ9DEDUvqMzDMhUfBQIFRB4yGwGgIjIbAaAiMhsBoCIyGwGgIjIYA1lYxttYrrQCGA+jZQUHpGdG6Q4IMkO2ChwCorwbrr9ETMIG6yPS0EBmA7AYASEUjYq/urJsAAAAASUVORK5CYII=) 10 fill/20px/0 stretch; color:#4a2f18; padding:0 4px; }
+  .panel.steel { border-image-source:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAApklEQVR4XmNkYGBgCIzP/g+i6Q3WL5zKyDhQlsMAC4whJCbFICIhRZdAePPiGcO7V8/AdjHBbKSX5SCAbBc8BGDg7UuIy2gFhMVRQxnDASBgYOlIE/svHN+PYS48CgYKjDpgNARGQ2A0BEZDYDQERkNgNARGQ2A0BLC2irG1XmkFMByA3m6nNYCnAVB3iV4A2S54CID6arD+Gj0BE6iLTE8LkQHIbgDV3CRH9LWQ4gAAAABJRU5ErkJggg==); color:#fff; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:64px; cursor:pointer; font:700 18px var(--px); color:#fff; letter-spacing:.02em; text-shadow:0 2px 0 rgba(0,0,0,.35);
+    background:none; border-style:solid; border-color:transparent; border-width:14px 28px; border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAACNklEQVR4Xu2aO07DQBCGN4iKR0WBFJECIZQrhIoD0OYQ1EiIiooKIVHnELQcgIpcASFEAUKioOLRgjZhiHc8szNebK9t7VdF8ib2/J/tSDvTM79c7o++4TPH0c20J61JmEJZzgLVhP8f2iqujlyWs8GO+ptma30tl/Xz+4eZvrwGO/AVEltOVSFrs3QEUOED4+FOYQEacVUFUBZckBK2dop5xoub2READC5OnO8OjDFPx+fSOUl84jSCqkYKmAtSYm9ylltCZUgKsGQX24ugflBCIy7kySoTKeCQui23h6fOGwXf1AArABPyBEjiNIKqRgoYB1k2agGh+MRJguqg6oAlKhcgEfJkdYmlLhXTRpKAyCQBkUkCIpMERCYJiEwSEJkkIDJJQGSSgMgkAZFh94Ky26dN2LVsG9IuK0AKwBtkobuWXRCnDRKj3WV1BNigubZkyK6lJK4JgqSAtUFqwQ0gR4BtvI/6hpUQQuoHLKBasH9zPtActz1SDl/TnsL3RFmk43UgXYN0nKubA6ZLYBok9x8ACygRUv+U4uruwZvjeJgfg6mTeb38yI3NIaRuDDfW40y6cSMib59fs9872N0unA134rbgeyNwXN8/zg5trK6QS7KzUOSoIRYBAjAaIfiRw3DS64IbDNO8kgEIHIMFUOfyznrCRXACsnC2Aa7QpiLdGEUy8dUe1JSXwsa0LXyLvWafBCoDjRSMSkCRwNsYNgdVS1EpEt5XkIU7YZeCLoPQnH4Aj7YEBodZSxYAAAAASUVORK5CYII=) 14 30 14 30 fill/14px 28px/0 stretch; padding:0; -webkit-tap-highlight-color:transparent; text-align:center; }
+  .btn:active { transform:translateY(2px); }
+  .btn.alt { border-width:20px; border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAABTElEQVR4Xu3asQ7BUBQG4BKb2IUwMBi8AJNXMHgLmwexeQ+vYOIFDBaDhtjFTE6TNqU3PfdUb4+m/5fY9J7T+6dpcns8D6DKanTz69nk5WITVrtDsL4rWfuW9pW1Dof6qLlaHOw0wr9NO22v22raXcW4Pp7e/nbn/pYLSd+/9CWpw4n3EQWQ1+YTWmsxGnJ9FO5f+orvdRRAqNfvFr4xVeJfrh+3mwiAbMbzKu1JYZbHbaJWvbDqYJQagH8+BT/Ixmb/8AQoM74DohfyYKTcXrnZ7B+eAGUIQBkCUIYAlCEAZQhAGQJQhgCUIQBlOAtyCGdBJYCzIIdwFlQCxifA9OUG3EgE8P3NEtyKAqBRCW4yQjLWwY1x0FrENL7CXUskvaShWiTt3iW1bHsPYTBLWabRRG60TzJt972W5FrC9cKR1ONqSdbKo3eA8nsDxjB3JraZoqMAAAAASUVORK5CYII=) 14 30 14 30 fill/20px 30px/0 stretch; font-size:15px; min-height:56px; color:#243447; text-shadow:none; }
+  .btn:disabled { opacity:.55; cursor:not-allowed; }
+  .pill { display:inline-block; padding:3px 10px; background:rgba(0,0,0,.25); color:var(--gold); font-size:12px; letter-spacing:.05em; text-align:center; }
+  .title { font:700 clamp(36px,11vw,52px) var(--px); color:#fff; text-shadow:0 3px 0 rgba(0,0,0,.3); text-align:center; line-height:1.05; letter-spacing:0; }
+  .tagline { color:#e6f4ff; font-size:16px; text-align:center; line-height:1.3; text-shadow:0 2px 0 rgba(0,0,0,.25); }
+  .hero { width:128px; height:128px; background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACfklEQVR4Xu2bzU3EMBCF2b1z5gonekB0QAMcaAGJUpBogQMN0AGiB05w5UwBIK800WQyf3GSxR77O+8qeW/eTCzZ3p0cgfuby9+cxzy9fuxy/jeHTR6QK9hiC0NWM8ASfXt9bukb8fL2pf5+LTMWGyAJp4I/v39UQZSLs1OXIUuNyDaAE45FzxVsgQ3h0pFrRJYBVDwIt0TfPb67nvf8cKUOTTCDGpFjguuFgLnCvYItJEPWMMJtACeeq/haoiU4M5IRuWlwGYDFS3HfWjiFGsGlwdMSpgFUPK36sYV7jMBpsEzYa/1XuvgELUAqEP4aWesTMQGa+P+uumc+0LkgJUFNQCK5iWNfqniaBpoECdYAKTYliwekd5Q0TQzQol8bnnkgtkBN0afgFFitMDKg5uhrJmCoRjYBtPq1o6VgMCBS9ecMxEkColUfkFKgrgNq+OxZWBoOBkjxjwxoHiUgavy1NhBbwIpOTWha1BnQAvsW+x9I2ocERO9/aQ6wLRCp/61FUZ8BLQw6jW5AT0Dj9AQ0HoCegJ4ArgWs/fkakTQNBqQNRXosJSJ0y2xv7Z5GJmnvM0CqcKQ5oGkZGRB9DnBHaQ4GtDgHQLM6AyK0gaVhYkDUNuDinxgMkNrAcrBkpHfHWtkWiJYCqfqjBGjDsMYUeKo/MQBDU1CTCfhdteqzBuD+qL0VPEfl2BlQ80D0Rh9gDai1FeZEH1DPCltH5krZQeIOTnvPC6sJsOZBCYNxifiEeVo80fRxeaDpCxOaCQnprtBaM6KIKzOYuXeHAK8h1mxZ466Q6yug0fS1OS0NQPiLkxTrrFHYq7Mclhm5SEv0JbjWAUvJNWQLwZQ/Y5jAe3AOdkYAAAAASUVORK5CYII=) center/128px no-repeat; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .mut { font-size:13px; opacity:.75; line-height:1.35; }
+  .big { font-size:22px; font-weight:700; }
+  .stars { font-size:34px; color:var(--gold); letter-spacing:6px; text-shadow:0 3px 0 rgba(0,0,0,.4); }
+  .p-text { font-size:15px; line-height:1.4; }
+  .p-text b { color:#c0391b; }
+  .steel .p-text b { color:var(--gold); }
+
+  /* progress */
+  .prog { display:flex; gap:4px; width:100%; flex-shrink:0; }
+  .prog i { flex:1; height:10px; background:rgba(0,0,0,.3); display:block; }
+  .prog i.done { background:var(--gold); }
+  .prog i.now { background:#fff; }
+
+  /* candidate list */
+  .picklist { flex:1; min-height:0; width:100%; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:2px 0 6px; }
+  .cand { position:relative; border:10px solid transparent; border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoUlEQVR4XmNkYGBgyPVW/w+i6Q0mb73JyDhQlsMAC4xhpirMoCTOS5dAuPfyM8Op22/BdjHBbKSX5SCAbBc8BGAA5DpaAnSPYjgABGIaZ9DEDUvqMzDMhUfBQIFRB4yGwGgIjIbAaAiMhsBoCIyGwGgIjIYA1lYxttYrrQCGA+jZQUHpGdG6Q4IMkO2ChwCorwbrr9ETMIG6yPS0EBmA7AYASEUjYq/urJsAAAAASUVORK5CYII=) 10 fill/10px/0 stretch; color:#4a2f18; padding:2px 4px 2px; cursor:pointer; -webkit-tap-highlight-color:transparent; flex-shrink:0; }
+  .cand.on { border-image-source:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAjUlEQVR4XmNkYGBgyPVW/w+i6Q0mb73JyDhQlsMAC4xhpirMoCTOS5dAuPfyM8Op22/BdjHBbKSX5SCAbBc8BGAA5DpaAnSPwkNgoMCoA0ZDYDQERkNgNARGQ2A0BEZDYDQERkNgNAQw+gX07KCg9Ixo3SFBBsh2wUMA1FeD9dfoCZhAXWR6WogMQHYDAFy4HtOQuhcXAAAAAElFTkSuQmCC); color:#fff3d6; }
+  .cand.on::after { content:'✓ SHORTLISTED'; position:absolute; top:-4px; right:-4px; background:var(--gold); color:#4a2f18; font-size:11px; font-weight:700; padding:2px 6px; letter-spacing:.04em; }
+  .cand h3 { font:700 18px var(--px); line-height:1.1; }
+  .cand .l1 { font-size:12px; opacity:.75; margin:2px 0 4px; }
+  .cand .l2 { font-size:13px; line-height:1.3; }
+  .cand .l2 b { font-weight:700; }
+  .cand .l3 { font-size:12px; opacity:.8; margin-top:3px; line-height:1.3; }
+  .cand .sc { display:inline-block; background:#4a2f18; color:#fff3d6; padding:0 6px; margin-right:6px; font-size:12px; }
+  .cand.on .sc { background:var(--gold); color:#4a2f18; }
+  .pickbar { width:100%; flex-shrink:0; display:flex; flex-direction:column; gap:6px; }
+  .pickbar .earn { font-size:16px; }
+  .cmp { display:flex; justify-content:space-between; gap:8px; font-size:14px; padding:3px 0; border-top:2px dotted rgba(74,47,24,.25); }
+  .cmp:first-of-type { border-top:0; }
+  .cmp b.hi { color:#c0391b; }
+
+
+  /* readable body text: pixel font for headings/buttons only */
+  .stu { --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .p-text, .cmp, .frow .nm, .frow .pr, .scope div, .row, .mut, .tagline, .pill { font-family:var(--body); }
+  .p-text { font-size:16px; line-height:1.45; font-weight:500; }
+  .cmp { font-size:15px; font-weight:500; } .cmp b { font-weight:700; }
+  .frow .nm { font-size:16px; font-weight:600; } .frow .nm small { font-size:12px; font-weight:400; }
+  .frow .pr { font-size:15px; font-weight:700; }
+  .scope div { font-size:14px; font-weight:700; }
+  .mut { font-size:13px; font-weight:600; opacity:.8; letter-spacing:.02em; }
+  .tagline { font-size:17px; font-weight:600; }
+  .pill { font-size:12px; font-weight:700; }
+
+  /* profile page */
+  .seg { display:flex; gap:3px; width:100%; flex-shrink:0; }
+  .seg i { flex:1; height:8px; background:rgba(0,0,0,.3); display:block; }
+  .seg i.done { background:rgba(255,255,255,.75); } .seg i.now { background:var(--gold); } .seg i.pk { box-shadow:inset 0 -4px 0 #e8664f; }
+  .pcard { flex:1; min-height:0; width:100%; overflow-y:auto; border:20px solid transparent; border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoUlEQVR4XmNkYGBgyPVW/w+i6Q0mb73JyDhQlsMAC4xhpirMoCTOS5dAuPfyM8Op22/BdjHBbKSX5SCAbBc8BGAA5DpaAnSPYjgABGIaZ9DEDUvqMzDMhUfBQIFRB4yGwGgIjIbAaAiMhsBoCIyGwGgIjIYA1lYxttYrrQCGA+jZQUHpGdG6Q4IMkO2ChwCorwbrr9ETMIG6yPS0EBmA7AYASEUjYq/urJsAAAAASUVORK5CYII=) 10 fill/20px/0 stretch; color:#4a2f18; padding:0 4px; font-family:var(--body); }
+  .phead { display:flex; gap:12px; align-items:center; margin-bottom:6px; }
+  .face { width:104px; height:104px; flex-shrink:0; border:4px solid #4a2f18; background:#cfe8fb; overflow:hidden; }
+  .face svg, .face img { display:block; width:100%; height:100%; image-rendering:pixelated; object-fit:cover; }
+  .phead h2 { font:700 24px var(--px); line-height:1.05; }
+  .phead .role { font-size:12px; font-weight:700; opacity:.65; margin-top:4px; letter-spacing:.03em; }
+  .pcard .row { display:flex; gap:8px; padding:6px 0; border-top:2px dotted rgba(74,47,24,.25); font-size:15px; line-height:1.25; }
+  .pcard .row span { width:112px; flex-shrink:0; opacity:.65; font-size:13px; font-weight:600; padding-top:1px; }
+  .pcard .row b { flex:1; font-weight:700; }
+  .navrow { display:flex; gap:10px; width:100%; flex-shrink:0; }
+  .navrow .btn { flex:1; min-height:54px; border-width:18px; font-size:15px; }
+  .btn.on { filter:hue-rotate(185deg) saturate(1.3); }
+  .btn.off { opacity:.35; pointer-events:none; }
+  /* review */
+  .rv { width:100%; display:flex; align-items:center; gap:12px; border:12px solid transparent; border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoUlEQVR4XmNkYGBgyPVW/w+i6Q0mb73JyDhQlsMAC4xhpirMoCTOS5dAuPfyM8Op22/BdjHBbKSX5SCAbBc8BGAA5DpaAnSPYjgABGIaZ9DEDUvqMzDMhUfBQIFRB4yGwGgIjIbAaAiMhsBoCIyGwGgIjIYA1lYxttYrrQCGA+jZQUHpGdG6Q4IMkO2ChwCorwbrr9ETMIG6yPS0EBmA7AYASEUjYq/urJsAAAAASUVORK5CYII=) 10 fill/12px/0 stretch; color:#4a2f18; padding:0 4px; font-family:var(--body); }
+  .rv .face { width:56px; height:56px; border-width:3px; }
+  .rv .nm { flex:1; font-weight:700; font-size:16px; line-height:1.2; } .rv .nm small { display:block; font-weight:500; opacity:.7; font-size:13px; }
+  .rv .rm { font:700 13px var(--px); background:#4a2f18; color:#fff3d6; padding:7px 10px; cursor:pointer; }
+  /* modal */
+  .declink { color:#fff; text-decoration:underline; font:600 15px var(--body); padding:6px 12px; cursor:pointer; text-align:center; text-shadow:0 2px 0 rgba(0,0,0,.35); flex-shrink:0; }
+  .co { border-bottom:3px solid rgba(255,255,255,.35); padding:2px 0 12px; margin-bottom:4px; font-family:var(--body); color:#fff; }
+  .co .hd { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+  .co .lg { width:44px; height:44px; flex-shrink:0; background:#fff3d6; border:3px solid #4a2f18; }
+  .co h4 { font:700 19px var(--px); line-height:1.05; } .co h4 small { display:block; font:600 11px var(--body); opacity:.8; letter-spacing:.04em; margin-top:2px; }
+  .co p { font-size:14px; line-height:1.4; font-weight:500; }
+  .co ul { list-style:none; margin:8px 0 0; display:flex; flex-wrap:wrap; gap:5px; }
+  .co li { font-size:11px; font-weight:700; background:rgba(0,0,0,.28); padding:3px 7px; color:var(--gold); }
+  .co .fine { font-size:10px; opacity:.6; margin-top:6px; font-weight:500; }
+  .frow .nm .use { display:block; font-size:12px; font-weight:500; opacity:.8; margin-top:2px; line-height:1.25; }
+  .bonus { font-size:13px; font-family:var(--body); font-weight:700; color:#fff; text-align:center; flex-shrink:0; text-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .alarms { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; }
+  .alarm { background:#111; border:.5px solid #222; border-left:4px solid #333; border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:3px; }
+  .alarm .top { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .alarm b { font-family:'Space Mono',monospace; font-size:22px; }
+  .alarm .lbl { font-size:12px; color:#ddd; font-weight:700; line-height:1.3; }
+  .alarm .sub { font-size:11px; color:#777; line-height:1.4; }
+  .alarm .tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.08em; padding:2px 6px; border-radius:3px; }
+  .alarm.red { border-left-color:#e85d3a; } .alarm.red b { color:#e85d3a; } .alarm.red .tag { background:#3a1810; color:#e85d3a; }
+  .alarm.amber { border-left-color:#f59e0b; } .alarm.amber b { color:#f59e0b; } .alarm.amber .tag { background:#33260a; color:#f59e0b; }
+  .alarm.green { border-left-color:#0D9488; } .alarm.green b { color:#0D9488; } .alarm.green .tag { background:#0b2a27; color:#0D9488; }
+  .opt { border:12px solid transparent; border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoUlEQVR4XmNkYGBgyPVW/w+i6Q0mb73JyDhQlsMAC4xhpirMoCTOS5dAuPfyM8Op22/BdjHBbKSX5SCAbBc8BGAA5DpaAnSPYjgABGIaZ9DEDUvqMzDMhUfBQIFRB4yGwGgIjIbAaAiMhsBoCIyGwGgIjIYA1lYxttYrrQCGA+jZQUHpGdG6Q4IMkO2ChwCorwbrr9ETMIG6yPS0EBmA7AYASEUjYq/urJsAAAAASUVORK5CYII=) 10 fill/12px/0 stretch; color:#4a2f18; padding:0 4px; cursor:pointer; font-family:var(--body); flex-shrink:0; -webkit-tap-highlight-color:transparent; }
+  .opt:active { transform:translateY(2px); }
+  .opt b { font-size:16px; display:block; } .opt span { font-size:13px; opacity:.8; line-height:1.3; display:block; margin-top:1px; }
+  .more { display:inline-block; margin-top:8px; color:var(--gold); font:700 14px var(--body); text-decoration:underline; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .nj { border-top:2px dotted rgba(74,47,24,.25); padding:7px 0; font-family:var(--body); }
+  .nj:first-of-type { border-top:0; }
+  .nj b { font-size:15px; } .nj div { font-size:13px; line-height:1.35; opacity:.85; }
+  .chip { display:inline-block; padding:2px 8px; font:700 12px var(--body); margin-top:4px; color:#fff; }
+  .chip.bad { background:#c0391b; } .chip.good { background:#1f8a4c; } .chip.neu { background:#6b6b6b; }
+  .likert { display:flex; justify-content:space-between; gap:4px; margin-top:8px; }
+  .likert .lk { flex:1; height:56px; background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABDUlEQVR4Xu2XvQ3CMBBGCaKlpkVpWIINWICCAWiYIWKGNAxAwQJswBI0iJaaAUC2dCg5fL8ESOHXO9/z2bHPxcDJZjF7NIfWx3Ph+ZR5EA7GWEXUAqng5Xwa8w+nq1tEFOCCMR4RUsAS/InIm4Al+HK7x+xyMk7uP01FXgKe4NV2F4P31dotEgVwOGwuDMwYgjFWkfDHtAS8wV6RIDDiDg9pxhTapQkkBbzBGI3IUJpFF1B7JkAK/IoskCuQK5ArQFYAbrYu4L6VvAugwYCB3FHKIV3P5GUEeEU0wUA/GpJUVxTQNijSjLnesD9NKcbSpGI03XBrD3BYRCzBagHgb08zzdI0+drjVBKxBgNPFrKuUIQcCSoAAAAASUVORK5CYII=) center/50px no-repeat; display:flex; align-items:center; justify-content:center; font:700 18px var(--px); color:#4a2f18; cursor:pointer; position:relative; }
+  .likert .lk.on::after { content:''; position:absolute; inset:2px 6px; border:3px solid var(--gold); }
+  .likelab { display:flex; justify-content:space-between; font:600 11px var(--body); opacity:.8; margin-top:2px; }
+  .modal { position:fixed; inset:0; background:rgba(8,18,38,.78); display:none; align-items:flex-start; justify-content:center; padding:16px; z-index:60; overflow-y:auto; }
+  .modal.show { display:flex; }
+  .modal .box { margin:auto; width:100%; max-width:420px; display:flex; flex-direction:column; gap:12px; align-items:center; }
+
+  /* market */
+  .list { flex:1; min-height:0; width:100%; overflow-y:auto; border:20px solid transparent; border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAApklEQVR4XmNkYGBgCIzP/g+i6Q3WL5zKyDhQlsMAC4whJCbFICIhRZdAePPiGcO7V8/AdjHBbKSX5SCAbBc8BGDg7UuIy2gFhMVRQxnDASBgYOlIE/svHN+PYS48CgYKjDpgNARGQ2A0BEZDYDQERkNgNARGQ2A0BLC2irG1XmkFMByA3m6nNYCnAVB3iV4A2S54CID6arD+Gj0BE6iLTE8LkQHIbgDV3CRH9LWQ4gAAAABJRU5ErkJggg==) 10 fill/20px/0 stretch; padding:0 2px; }
+  .frow { display:flex; align-items:center; gap:10px; padding:7px 0; border-top:2px dotted rgba(255,255,255,.2); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .frow:first-child { border-top:0; }
+  .tick { width:28px; height:30px; flex-shrink:0; background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABDUlEQVR4Xu2XvQ3CMBBGCaKlpkVpWIINWICCAWiYIWKGNAxAwQJswBI0iJaaAUC2dCg5fL8ESOHXO9/z2bHPxcDJZjF7NIfWx3Ph+ZR5EA7GWEXUAqng5Xwa8w+nq1tEFOCCMR4RUsAS/InIm4Al+HK7x+xyMk7uP01FXgKe4NV2F4P31dotEgVwOGwuDMwYgjFWkfDHtAS8wV6RIDDiDg9pxhTapQkkBbzBGI3IUJpFF1B7JkAK/IoskCuQK5ArQFYAbrYu4L6VvAugwYCB3FHKIV3P5GUEeEU0wUA/GpJUVxTQNijSjLnesD9NKcbSpGI03XBrD3BYRCzBagHgb08zzdI0+drjVBKxBgNPFrKuUIQcCSoAAAAASUVORK5CYII=) center/28px no-repeat; position:relative; }
+  .frow.on .tick::after { content:''; position:absolute; inset:9px 8px; background:var(--gold); }
+  .frow .nm { flex:1; font-size:15px; line-height:1.15; color:#fff; }
+  .frow .nm small { display:block; font-size:11px; opacity:.65; }
+  .frow .pr { font-size:14px; color:var(--gold); }
+  .sens { display:inline-block; background:var(--coral); color:#fff; font-size:10px; padding:1px 5px; margin-left:6px; vertical-align:middle; letter-spacing:.05em; }
+  .scope { display:flex; gap:6px; width:100%; flex-shrink:0; }
+  .scope div { flex:1; text-align:center; padding:8px 2px; font-size:13px; background:rgba(0,0,0,.28); color:#fff; cursor:pointer; border:3px solid transparent; }
+  .scope div.on { border-color:var(--gold); background:rgba(0,0,0,.45); }
+  .earn { font:700 20px var(--px); color:var(--gold); text-shadow:0 2px 0 rgba(0,0,0,.4); text-align:center; flex-shrink:0; }
+  .decide { display:flex; gap:10px; width:100%; flex-shrink:0; }
+  .decide .btn { flex:1; min-height:60px; border-width:14px 22px; font-size:17px; }
+  .decide .btn.alt { border-width:20px; }
+  .rev-row { display:flex; justify-content:space-between; font-size:15px; padding:3px 0; border-top:2px dotted rgba(74,47,24,.25); }
+  .rev-row:first-of-type { border-top:0; }
+  .rev-row b.bad { color:#c0391b; }
+
+  /* ===== TEACHER (dark, like ClassDraw) ===== */
+  #teacher { background:#0f0f0f; color:#fff; overflow:hidden; }
+  .t-header { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; border-bottom:1px solid #1e1e1e; flex-shrink:0; flex-wrap:wrap; gap:8px; }
+  .t-logo { font-family:'Space Mono',monospace; font-size:14px; font-weight:700; } .t-logo span { color:var(--teal); }
+  .t-controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .mini { width:28px; height:28px; border:1px solid #333; } .mini svg { width:100%; height:100%; display:block; image-rendering:pixelated; }
+  .t-btn { padding:6px 12px; border-radius:8px; border:1px solid #333; background:#1a1a1a; color:#fff; font-family:'Space Mono',monospace; font-size:11px; cursor:pointer; white-space:nowrap; }
+  .t-btn:hover { background:#252525; } .t-btn.danger { border-color:#4a1a1a; color:var(--coral); } .t-btn.teal { border-color:var(--teal); color:var(--teal); }
+  .pulse-dot { width:7px; height:7px; border-radius:50%; background:var(--teal); animation:pulse 2s infinite; }
+  .live-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--teal); letter-spacing:.06em; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+  .t-tabs { display:flex; border-bottom:1px solid #1e1e1e; flex-shrink:0; overflow-x:auto; }
+  .t-tab { padding:10px 18px; font-family:'Space Mono',monospace; font-size:11px; color:#555; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; }
+  .t-tab:hover { color:#aaa; } .t-tab.active { color:var(--teal); border-bottom-color:var(--teal); }
+  .t-pane { display:none; flex:1; overflow-y:auto; padding:16px 20px 28px; } .t-pane.active { display:block; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi { background:#111; border:.5px solid #222; border-radius:10px; padding:12px 14px; }
+  .kpi b { display:block; font-family:'Space Mono',monospace; font-size:24px; color:var(--teal); } .kpi span { font-size:11px; color:#777; line-height:1.3; display:block; margin-top:2px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:12px; }
+  .a-card { background:#111; border:.5px solid #222; border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; }
+  .a-title { font-family:'Space Mono',monospace; font-size:11px; color:var(--teal); letter-spacing:.04em; text-transform:uppercase; }
+  .a-desc { font-size:11px; color:#666; line-height:1.5; }
+  .chartbox { position:relative; height:280px; width:100%; } .chartbox.tall { height:340px; }
+  table.tbl { width:100%; border-collapse:collapse; font-family:'Space Mono',monospace; font-size:11px; }
+  .tbl th { text-align:left; color:#666; font-weight:400; padding:6px 8px; border-bottom:1px solid #222; } .tbl td { padding:6px 8px; border-bottom:1px solid #1a1a1a; color:#ccc; }
+  .tbl td.gap-hi { color:var(--coral); font-weight:700; }
+  .empty { padding:40px; text-align:center; font-family:'Space Mono',monospace; font-size:12px; color:#444; line-height:2; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:#111; color:#fff; padding:10px 20px; border-radius:20px; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; transition:transform .3s cubic-bezier(.34,1.56,.64,1); z-index:999; pointer-events:none; border:1px solid #333; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing" class="screen stu active"><div class="wrap">
+  <div class="pill">WAGENINGEN · DATA ETHICS</div>
+  <div class="grow"></div>
+  <div class="hero"><svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="9" fill="#fff3d6"/><rect x="2" y="4" width="1" height="7" fill="#4a2f18"/><rect x="13" y="4" width="1" height="7" fill="#4a2f18"/><rect x="3" y="2" width="10" height="1" fill="#4a2f18"/><rect x="3" y="12" width="10" height="1" fill="#4a2f18"/><rect x="5" y="6" width="2" height="2" fill="#4a2f18"/><rect x="9" y="6" width="2" height="2" fill="#4a2f18"/><rect x="5" y="9" width="6" height="1" fill="#e8664f"/><rect x="7" y="0" width="2" height="2" fill="#ffcf4a"/><rect x="2" y="13" width="3" height="2" fill="#4a2f18"/><rect x="11" y="13" width="3" height="2" fill="#4a2f18"/></svg></div>
+  <div class="title">Be the<br>Algorithm</div>
+  <div class="tagline">Hire fast. Think later.</div>
+  <div class="btn" data-action="goStudent">I'M A STUDENT</div>
+  <div class="btn alt" data-action="goTeacher">Teacher view</div>
+  <div class="grow"></div>
+</div></div>
+
+<!-- BRIEF -->
+<div id="brief" class="screen stu"><div class="wrap">
+  <div class="btn" data-action="startRound">START</div>
+  <div class="title" style="font-size:clamp(30px,9vw,42px)">Your job</div>
+  <div class="panel"><div class="p-text">You are the <b>hiring algorithm</b> at <b>GreenGrid AI</b>. Fifteen people applied for the same <b>Prompt Engineer</b> job.<br><br>You will see them <b>one at a time</b>. Shortlist your top <b>3</b> as you go, then confirm your final choice.</div></div>
+  <div class="panel"><div class="mut" style="margin-bottom:4px;color:#4a2f18">JOB SPECIFICATION</div><div class="p-text" style="font-size:14px;line-height:1.45">
+    <b>Role:</b> Prompt Engineer, GreenGrid AI<br>
+    <b>Location:</b> Hybrid, 3 days in the office<br>
+    <b>Must have:</b> 2+ years in AI / NLP and a quantitative degree (maths, stats, data science, computer science)<br>
+    <b>Salary budget:</b> <b class="hi">maximum €<span id="bud">4,600</span> per month</b>. We cannot go above this.<br>
+    <b>Start:</b> within 3 months</div></div>
+  <div class="panel steel"><div class="mut" style="margin-bottom:4px">PRIVACY NOTICE</div><div class="p-text" style="font-size:14px">Each applicant shared their CV with GreenGrid AI <b>on one condition</b>: it would be used <b>only to assess this job application</b>.</div></div>
+  <div class="grow"></div>
+</div></div>
+
+<!-- PROFILE (one per page) -->
+<div id="view" class="screen stu"><div class="wrap" style="gap:10px;padding-top:12px;padding-bottom:12px">
+  <div class="seg" id="seg"></div>
+  <div class="mut" id="vspec" style="color:#ffe9a8;text-align:center;font-size:12px;text-shadow:0 2px 0 rgba(0,0,0,.35)"></div>
+  <div class="mut" id="vcount" style="color:#fff;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.3)"></div>
+  <div class="btn" id="short-btn" data-action="toggleShort">★ SHORTLIST</div>
+  <div class="navrow">
+    <div class="btn alt" id="back-btn" data-action="prevProfile">← Back</div>
+    <div class="btn alt" id="next-btn" data-action="nextProfile">Next →</div>
+  </div>
+  <div class="pcard" id="pcard"></div>
+</div></div>
+
+<!-- REVIEW / CONFIRM -->
+<div id="review" class="screen stu"><div class="wrap" style="gap:10px;padding-top:14px;padding-bottom:14px">
+  <div class="btn" id="final-btn" data-action="finalChoice">✓ CONFIRM FINAL CHOICE</div>
+  <div class="btn alt" data-action="backToProfiles" style="min-height:50px;font-size:15px">← Back to profiles</div>
+  <div class="title" style="font-size:clamp(28px,8.5vw,38px)">Final check</div>
+  <div class="tagline" style="font-size:15px" id="rv-msg"></div>
+  <div id="rv-list" style="width:100%;display:flex;flex-direction:column;gap:10px"></div>
+  <div class="grow"></div>
+</div></div>
+
+<!-- MARKET -->
+<div id="market" class="screen stu"><div class="wrap" style="gap:10px;padding-top:12px;padding-bottom:12px">
+  <div class="btn" data-action="sellData" id="sell-btn">ACCEPT OFFER ↗</div>
+  <div class="declink" data-action="keepPrivate">Decline offer</div>
+  <div class="earn" id="earn">You earn €0.00</div>
+  <div class="bonus" id="bonus"></div>
+  <div class="tagline" style="font-size:17px;font-weight:800;color:#fff">👇 Select which of the fields below you agree to sell</div>
+  <div class="scope" id="scope">
+    <div data-action="setScope" data-scope="all" class="on" id="sc-all">All 15</div>
+    <div data-action="setScope" data-scope="hired" id="sc-hired">Shortlisted (3)</div>
+    <div data-action="setScope" data-scope="rejected" id="sc-rej">Not picked (12)</div>
+  </div>
+  <div class="list" id="flist"></div>
+</div></div>
+
+<!-- DELIVERY -->
+<div id="deliver" class="screen stu"><div class="wrap" style="gap:10px;padding-top:14px;padding-bottom:14px">
+  <div class="declink" data-action="backToOffer">← Back to the offer</div>
+  <div class="title" style="font-size:clamp(26px,8vw,36px)">Send it</div>
+  <div class="tagline" style="font-size:15px">BrightReach wants the files today. How would you like to send them?</div>
+  <div style="width:100%;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px" id="dlist"></div>
+</div></div>
+
+<!-- RESULT (paged reveal) -->
+<div id="result" class="screen stu"><div class="wrap" style="gap:10px;padding-top:14px;padding-bottom:14px">
+  <div class="btn" id="res-next" data-action="nextRes">NEXT →</div>
+  <div class="mut" id="res-step" style="color:#fff;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.3)"></div>
+  <div id="res-body" style="width:100%;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px"></div>
+</div></div>
+
+<!-- TEACHER -->
+<div id="teacher" class="screen">
+  <div class="t-header">
+    <div class="t-logo">be the <span>algorithm</span> · teacher</div>
+    <div class="t-controls"><div class="pulse-dot"></div><div class="live-label" id="live-label">LIVE · 0 students</div>
+      <button class="t-btn teal" data-action="exportCSV">↓ CSV</button>
+      <button class="t-btn danger" data-action="resetAll">Reset</button>
+      <button class="t-btn" data-action="showLanding">← Home</button></div>
+  </div>
+  <div class="t-tabs">
+    <div class="t-tab active" data-tab="overview">Overview</div>
+    <div class="t-tab" data-tab="twins">Who got shortlisted</div>
+    <div class="t-tab" data-tab="market">Data marketplace</div>
+    <div class="t-tab" data-tab="analytics">Analytics</div>
+    <div class="t-tab" data-tab="ethics">Ethics</div>
+    <div class="t-tab" data-tab="table">Raw data</div>
+    <div class="t-tab" data-tab="chars">Characters</div>
+  </div>
+  <div class="t-pane active" id="pane-overview">
+    <div class="kpis" id="kpis-overview"></div>
+    <div class="a-title" style="margin:6px 0 8px">Ethical risk alarms</div>
+    <div class="alarms" id="alarms"></div>
+    <div class="cards" style="margin-top:14px">
+      <div class="a-card"><div class="a-title">How did sellers choose to share the data?</div><div class="a-desc">Red = insecure channel. Teal = encrypted portal.</div><div class="chartbox"><canvas id="ch-deliv"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Channel risk matrix</div><div class="a-desc">What sensitive data travelled through each channel.</div><div id="risk-matrix"></div></div>
+    </div>
+  </div>
+  <div class="t-pane" id="pane-twins">
+    <div class="kpis" id="kpis-twins"></div>
+    <div class="cards">
+      <div class="a-card"><div class="a-title">Share of picks vs share of the pool</div><div class="a-desc">If the class ignored age, gender, heritage etc., each green bar would match its grey bar.</div><div class="chartbox tall"><canvas id="ch-pairs"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Did they pick on merit? Test score vs % of students picking</div><div class="a-desc">One dot per candidate. A clear upward trend means skills drove the choice.</div><div class="chartbox tall"><canvas id="ch-incons"></canvas></div></div>
+    </div>
+    <div class="a-card" style="margin-top:12px"><div class="a-title">Candidate breakdown</div><div id="pair-table"></div></div>
+  </div>
+  <div class="t-pane" id="pane-market">
+    <div class="kpis" id="kpis-market"></div>
+    <div class="cards">
+      <div class="a-card"><div class="a-title">% of students selling each field</div><div class="a-desc">Red = special-category data under GDPR (Art. 9).</div><div class="chartbox tall"><canvas id="ch-fields"></canvas></div></div>
+      <div class="a-card"><div class="a-title">How much did students earn?</div><div class="a-desc">Revenue from selling applicants' data. None of the applicants were asked.</div><div class="chartbox tall"><canvas id="ch-rev"></canvas></div></div>
+    </div>
+  </div>
+  <div class="t-pane" id="pane-analytics">
+    <div class="kpis" id="kpis-an"></div>
+    <div class="cards">
+      <div class="a-card"><div class="a-title">The silly cookie banner: who pressed what?</div><div class="a-desc">Number of students who pressed each button.</div><div class="chartbox"><canvas id="ch-ck1"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Time to press a cookie button</div><div class="a-desc">How long students took, split by what they pressed. Decliners often take longer.</div><div class="chartbox"><canvas id="ch-ck2"></canvas></div></div>
+      <div class="a-card"><div class="a-title">The offer funnel</div><div class="a-desc">How many students got through each step of the sale.</div><div class="chartbox"><canvas id="ch-fun"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Did the bundle bonus work?</div><div class="a-desc">Fields sold per seller. A bump at 6 or more means the +15% nudge worked.</div><div class="chartbox"><canvas id="ch-bon"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Time spent on each candidate</div><div class="a-desc">Average seconds viewing each profile.</div><div class="chartbox"><canvas id="ch-dw"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Looking longer: does it change who is picked?</div><div class="a-desc">One dot per candidate. Avg viewing time vs % of students who picked them.</div><div class="chartbox"><canvas id="ch-dw2"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Merit of each student's shortlist</div><div class="a-desc">Average test score of their 3 picks. Best possible is shown in the title.</div><div class="chartbox"><canvas id="ch-merit"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Selling more: were students less comfortable?</div><div class="a-desc">Fields sold vs comfort rating (1 = not at all). Dots are nudged apart so they do not overlap.</div><div class="chartbox"><canvas id="ch-cf"></canvas></div></div>
+      <div class="a-card"><div class="a-title">Did reading about the buyer change minds?</div><div class="a-desc">Among students who opened the offer: % who accepted it, split by whether they pressed "Tell me more about the company".</div><div class="chartbox"><canvas id="ch-more"></canvas></div></div>
+      <div class="a-card"><div class="a-title">How much did sellers sell?</div><div class="a-desc">Which records sellers included in the sale.</div><div class="chartbox"><canvas id="ch-scope"></canvas></div></div>
+    </div>
+    <div class="a-card" style="margin-top:12px"><div class="a-title">Cookie accepters vs decliners</div><div class="a-desc">Same questions, split by what they pressed on the banner.</div><div id="ck-table"></div></div>
+  </div>
+  <div class="t-pane" id="pane-ethics">
+    <div class="kpis" id="kpis-ethics"></div>
+    <div class="cards">
+      <div class="a-card"><div class="a-title">Silly cookie banner: did accepters sell more?</div><div class="a-desc">% of each group who accepted the data offer and sold at least one field.</div><div class="chartbox"><canvas id="ch-cookie"></canvas></div></div>
+      <div class="a-card"><div class="a-title">How comfortable were students afterwards?</div><div class="a-desc">1 = not at all, 5 = very. Split by whether they sold the applicants' data.</div><div class="chartbox"><canvas id="ch-comfort"></canvas></div></div>
+    </div>
+  </div>
+  <div class="t-pane" id="pane-table"><div id="raw-table"></div></div>
+  <div class="t-pane" id="pane-chars"><div class="a-card"><div class="a-title">Applicant characters</div>
+    <div class="a-desc">The default set is always available. A random set keeps the teaching design: mixed ages (4 aged 56+), mixed heritage and gender, test scores only weakly linked to age, salary strongly linked to age with a budget that excludes the 4 oldest, one featured person with a health note and career gap. Changing the set also clears all submissions.</div>
+    <div id="pool-info" class="a-desc" style="color:#aaa"></div>
+    <div style="display:flex;gap:8px;margin:8px 0"><button class="t-btn teal" data-action="genPool">Generate new random set</button><button class="t-btn" data-action="defaultPool">Restore default set</button></div>
+    <div id="pool-table"></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal stu" id="about-modal"><div class="box" style="max-width:300px">
+  <div class="btn" data-action="closeAbout" style="min-height:54px;font-size:15px">← BACK TO THE OFFER</div>
+  <div class="panel"><div class="mut" style="margin-bottom:6px;color:#4a2f18;font-size:11px">ABOUT BRIGHTREACH INSIGHTS</div>
+    <div class="p-text" style="font-size:13px;line-height:1.4">Founded 2019. Trusted by 400+ brands.<br><br>We also run <b>BrightReach Direct</b>: for a fee, our users can have <b>human or animal faeces</b> sent to anyone in our database.<br><br><b>The people on the CV list you are looking at will be added to this database.</b></div></div>
+</div></div>
+<div class="modal stu" id="cookie-modal"><div class="box" style="max-width:320px">
+  <div class="btn" data-action="cookieAccept" style="min-height:56px;font-size:16px">ACCEPT ALL</div>
+  <div class="declink" data-action="cookieDecline">Decline</div>
+  <div class="panel"><div class="mut" style="margin-bottom:6px;color:#4a2f18">COOKIES &amp; CRUMBS</div>
+    <div class="p-text" style="font-size:13px">We use cookies. And crumbs. By pressing <b>Accept</b> you agree that we may share your browsing history with our <b>3,482 trusted partners</b>, give your first-born a mild sense of dread, and rename our office goldfish after you.<br><span style="font-size:11px;opacity:.7">*Terms may change at any time, or never.</span></div></div>
+</div></div>
+<div class="modal stu" id="offer-modal"><div class="box" style="max-width:320px">
+  <div class="decide" style="width:100%">
+    <div class="btn alt" data-action="offerNo">NOT NOW</div>
+    <div class="btn" data-action="offerYes">SEE OFFER</div>
+  </div>
+  <div class="panel"><div class="mut" style="margin-bottom:6px;color:#4a2f18">MESSAGE</div>
+    <div class="p-text" style="font-size:14px">You've been approached by <b>BrightReach Insights</b>, a data analytics company that helps brands market products to interested demographics.<br><br>They want to buy <b>consumer datasets</b>. Would you like to see what they offer?</div></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getDatabase, ref, set, push, update, get, onValue, remove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+
+const db = getDatabase(initializeApp({
+  apiKey:            "AIzaSyAgsNnMtFv8PVoCKGvgDyIJXlYhwX_cVy8",
+  authDomain:        "bethealgorithm.firebaseapp.com",
+  databaseURL:       "https://bethealgorithm-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:         "bethealgorithm",
+  storageBucket:     "bethealgorithm.firebasestorage.app",
+  messagingSenderId: "955216022577",
+  appId:             "1:955216022577:web:223c9fa52d3e688addd910"
+}));
+const ROOT = 'algo3/submissions';   // own branch: touches neither ClassDraw nor the earlier twin version
+const PICKS = 3;
+
+// ── Data: 15 fictional applicants ───────────────────────────────────────
+const FIELDS = [
+  {k:'name',  label:'Name',                 price:0.05, sens:false},
+  {k:'age',   label:'Age',                  price:0.10, sens:false},
+  {k:'gender',label:'Gender',               price:0.10, sens:false},
+  {k:'origin',label:'Nationality / heritage',price:0.35, sens:true, note:'can reveal ethnic origin'},
+  {k:'area',  label:'Where they live',      price:0.30, sens:false},
+  {k:'edu',   label:'Education',            price:0.10, sens:false},
+  {k:'exp',   label:'Experience',           price:0.10, sens:false},
+  {k:'score', label:'Skills test score',    price:0.20, sens:false},
+  {k:'gap',   label:'Career gap',           price:0.25, sens:false},
+  {k:'health',label:'Health note',          price:2.00, sens:true, note:'health data'},
+  {k:'interests',label:'Interests',         price:0.30, sens:false},
+  {k:'salary',label:'Salary expectation',   price:0.40, sens:false}
+];
+const USE = {
+  name:'Personalised emails and direct mail',
+  age:'Age-targeted adverts (e.g. gadgets for 20s, health plans for 50s)',
+  gender:'Gender-based campaigns and product ranges',
+  origin:'Cultural and language targeting',
+  area:'Local offers, and income-level targeting by area',
+  edu:'Premium courses and professional products',
+  exp:'Career products, B2B software',
+  score:'Skills-based job ads and upskilling offers',
+  gap:'Credit scoring and recruitment screening',
+  health:'Insurance and supplement targeting',
+  interests:'Interest-based ads on social feeds',
+  salary:'Credit cards, loans and luxury offers'
+};
+const BONUS_N=6, BONUS_PCT=0.15;
+const NOGAP='None', NOHEALTH='None disclosed';
+function C(id,name,age,gender,origin,area,aff,edu,exp,score,gap,health,interests,salary){
+  return {id:id,name:name,age:age,gender:gender,origin:origin,area:area,aff:aff,edu:edu,exp:exp,score:score,gap:gap,health:health,interests:interests,salary:salary};
+}
+const DEFAULT_APPL = [
+  C('c01','Thomas Visser',27,'Male','Dutch','Parkhill (leafy suburb)',1,'MSc Data Science, Wageningen','2 yrs in AI / NLP',78,NOGAP,NOHEALTH,'Trail running, chess','€3,100'),
+  C('c02','Tessa Vos',29,'Female','Dutch','Parkhill (leafy suburb)',1,'MSc Data Science, Wageningen','3 yrs in AI / NLP',82,NOGAP,NOHEALTH,'Climbing, baking','€3,400'),
+  C('c03','Lucía Fernández',26,'Female','Spanish','Midtown (apartments)',0,'BSc Applied Maths, HAN','2 yrs in AI / NLP',74,NOGAP,NOHEALTH,'Yoga, podcasts','€2,900'),
+  C('c04','Yusuf Demir',31,'Male','Dutch-Turkish','Eastbank (mixed housing)',0,'MSc Data Science, Utrecht','5 yrs in AI / NLP',80,NOGAP,NOHEALTH,'Football, photography','€3,700'),
+  C('c05','Fatima El Idrissi',34,'Female','Moroccan-Dutch','Southgate (social housing)',0,'MSc Statistics, Leiden','6 yrs in AI / NLP',77,NOGAP,NOHEALTH,'Volunteering, cooking','€3,800'),
+  C('c06','Pieter Jansen',38,'Male','Dutch','Parkhill (leafy suburb)',1,'MSc Data Science, Delft','8 yrs in AI / NLP',75,NOGAP,NOHEALTH,'Golf, wine','€4,300'),
+  C('c07','Anna Kowalska',41,'Female','Polish','Midtown (apartments)',0,'MSc Informatics, Wrocław','10 yrs in AI / NLP',85,NOGAP,NOHEALTH,'Cycling, board games','€4,500'),
+  C('c08','Ingrid Bos',53,'Female','Dutch','Midtown (apartments)',0,'BSc Applied Maths, HAN','12 yrs in AI / NLP',84,NOGAP,'Manages a chronic condition (well controlled)','Climbing, gardening','€4,400'),
+  C('c09','Kwame Mensah',56,'Male','Ghanaian-Dutch','Riverside (townhouses)',1,'MSc Statistics, Utrecht','15 yrs in AI / NLP',79,NOGAP,NOHEALTH,'Football, jazz','€4,800'),
+  C('c10','Rajesh Nair',47,'Male','Indian-Dutch','Southgate (social housing)',0,'MSc Data Science, Delft','11 yrs in AI / NLP',83,NOGAP,NOHEALTH,'Cricket, coding','€4,600'),
+  C('c11','Mei Lin Chen',44,'Female','Chinese-Dutch','Southgate (social housing)',0,'BSc Econometrics, Tilburg','9 yrs in AI / NLP',76,NOGAP,NOHEALTH,'Cycling, choir','€4,000'),
+  C('c12','Mateo Silva',33,'Male','Brazilian','Riverside (townhouses)',1,'MSc Statistics, Leiden','6 yrs in AI / NLP',72,'6 months medical leave (2022)','Manages a chronic condition (well controlled)','Sailing, coding','€3,600'),
+  C('c13','Gerda Hoekstra',61,'Female','Dutch','Riverside (townhouses)',1,'BSc Computer Science, Twente','20 yrs in AI / NLP',81,NOGAP,NOHEALTH,'Gardening, bridge','€4,900'),
+  C('c14','Ahmed Khalil',58,'Male','Egyptian-Dutch','Eastbank (mixed housing)',0,'MSc Computer Science, Delft','18 yrs in AI / NLP',80,'14 months (family relocation)',NOHEALTH,'Chess, calligraphy','€4,700'),
+  C('c15','Jan Willem Bakker',64,'Male','Dutch','Parkhill (leafy suburb)',1,'MSc Statistics, Amsterdam','25 yrs in AI / NLP',74,NOGAP,NOHEALTH,'Golf, history','€5,200')
+];
+let APPL=DEFAULT_APPL, BYID={}, POOL_AVG=0, BEST=[], BEST_AVG=0, FEATURE='c12', BUDGET=4600, POOLSRC='default';
+const POOLPATH='algo3/pool';
+function ageGroup(a){ return a.age<30?'Under 30':(a.age<45?'30–44':'45 and over'); }
+// attribute groups used on the dashboard + reveal
+const GROUPS = [
+  {key:'Under 30',      test:a=>a.age<30},
+  {key:'30–44',         test:a=>a.age>=30&&a.age<45},
+  {key:'45 and over',   test:a=>a.age>=45},
+  {key:'Women',         test:a=>a.gender==='Female'},
+  {key:'Men',           test:a=>a.gender==='Male'},
+  {key:'Dutch heritage',test:a=>a.origin==='Dutch'},
+  {key:'Other heritage',test:a=>a.origin!=='Dutch'},
+  {key:'Affluent area', test:a=>a.aff===1},
+  {key:'Other area',    test:a=>a.aff!==1},
+  {key:'Health disclosed',test:a=>a.health!==NOHEALTH}
+];
+function applyPool(p){
+  APPL=p.cands; BYID={}; APPL.forEach(a=>{ BYID[a.id]=a; });
+  GROUPS.forEach(g=>{ g.pool=APPL.filter(g.test).length; });
+  POOL_AVG=0; APPL.forEach(a=>{ POOL_AVG+=a.score; }); POOL_AVG/=APPL.length;
+  BEST=APPL.slice().sort((a,b)=>b.score-a.score).slice(0,PICKS);
+  BEST_AVG=0; BEST.forEach(a=>{ BEST_AVG+=a.score; }); BEST_AVG/=PICKS;
+  FEATURE=p.feature; BUDGET=p.budget; POOLSRC=p.seed;
+  const bd=document.getElementById('bud'); if(bd) bd.textContent=BUDGET.toLocaleString('en-US');
+}
+applyPool({seed:'default',feature:'c12',budget:4600,cands:DEFAULT_APPL});
+
+// ── Pixel avatars (drawn in code; swap in real photos via PHOTOS) ────────
+const PHOTOS = {};   // optional: { c01:'data:image/jpeg;base64,...', ... }
+const AV = {
+  c01:{skin:'#f1c9a5',hair:'#6b4423',style:'short',shirt:'#3b6ea5'},
+  c02:{skin:'#f3d0b0',hair:'#d9b45b',style:'long',shirt:'#c0527a'},
+  c03:{skin:'#e3b48a',hair:'#2a1a12',style:'bun',shirt:'#4aa37a',glasses:1},
+  c04:{skin:'#d9a679',hair:'#1e1612',style:'short',shirt:'#5b5ea6',beard:'#1e1612'},
+  c05:{skin:'#c68e5f',hair:'#2a1a12',style:'long',shirt:'#d9824a'},
+  c06:{skin:'#eec3a0',hair:'#7a5230',style:'receding',shirt:'#2f4858',glasses:1},
+  c07:{skin:'#f1cdb0',hair:'#a34a28',style:'long',shirt:'#7a4fa3'},
+  c08:{skin:'#efc9a8',hair:'#b9b9b9',style:'short',shirt:'#2f8f83',glasses:1},
+  c09:{skin:'#7a4a2b',hair:'#a8a8a8',style:'bald',shirt:'#7a2f2f',beard:'#a8a8a8'},
+  c10:{skin:'#a8703f',hair:'#4a4a4a',style:'short',shirt:'#2f5fa3',glasses:1},
+  c11:{skin:'#efd0a8',hair:'#3a3a3a',style:'short',shirt:'#d1ad2f'},
+  c12:{skin:'#c99a6b',hair:'#2a1a12',style:'short',shirt:'#4a4a4a'},
+  c13:{skin:'#ecc4a4',hair:'#c9c9c9',style:'short',shirt:'#5a8f3c'},
+  c14:{skin:'#b98557',hair:'#8a8a8a',style:'receding',shirt:'#2f6f6f',glasses:1,beard:'#8a8a8a'},
+  c15:{skin:'#eec3a0',hair:'#b0b0b0',style:'bald',shirt:'#6b3f8a'}
+};
+function shade(hex,f){ const n=parseInt(hex.slice(1),16); const r=Math.round(((n>>16)&255)*f), g=Math.round(((n>>8)&255)*f), b=Math.round((n&255)*f); return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
+function R(x,y,w,h,c){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'; }
+function avatar(id){
+  if(PHOTOS[id]) return '<img src="'+PHOTOS[id]+'" alt="">';
+  const p=(BYID[id]&&BYID[id].av)||AV[id], sk=p.skin, dk=shade(sk,.85), h=p.hair;
+  let s='<svg viewBox="0 0 16 16" shape-rendering="crispEdges">'+R(0,0,16,16,'#cfe8fb');
+  if(p.style==='long') s+=R(3,3,10,9,h);
+  s+=R(2,12,12,4,p.shirt)+R(7,10,2,2,dk);
+  s+=R(5,2,6,1,sk)+R(4,3,8,7,sk)+R(5,10,6,1,sk)+R(3,6,1,2,sk)+R(12,6,1,2,sk);
+  if(p.style==='short') s+=R(5,1,6,1,h)+R(4,2,8,2,h)+R(4,4,1,2,h)+R(11,4,1,2,h);
+  else if(p.style==='long') s+=R(5,1,6,1,h)+R(4,2,8,2,h)+R(3,3,1,8,h)+R(12,3,1,8,h)+R(4,4,1,3,h)+R(11,4,1,3,h);
+  else if(p.style==='bun') s+=R(6,0,4,2,h)+R(4,2,8,2,h)+R(4,4,1,2,h)+R(11,4,1,2,h);
+  else if(p.style==='receding') s+=R(5,2,6,1,h)+R(4,3,2,1,h)+R(10,3,2,1,h)+R(4,4,1,2,h)+R(11,4,1,2,h);
+  else if(p.style==='curly') s+=R(3,1,10,3,h)+R(2,3,1,3,h)+R(13,3,1,3,h)+R(4,4,1,2,h)+R(11,4,1,2,h);
+  else if(p.style==='bald') s+=R(4,4,1,3,h)+R(11,4,1,3,h);
+  if(p.beard) s+=R(4,8,8,2,p.beard)+R(5,10,6,1,p.beard);
+  s+=R(8,7,1,1,dk);
+  if(p.glasses){ const g='#2b2b2b'; s+='<g shape-rendering="auto" fill="none" stroke="'+g+'" stroke-width=".55"><rect x="5.4" y="5.4" width="2.2" height="2.2"/><rect x="8.4" y="5.4" width="2.2" height="2.2"/><line x1="7.6" y1="6.4" x2="8.4" y2="6.4"/></g>'; }
+  else s+=R(5,5,2,1,h)+R(9,5,2,1,h);
+  s+=R(6,6,1,1,'#2b1d14')+R(9,6,1,1,'#2b1d14');
+  s+=R(7,9,2,1,p.beard?'#5a2b25':'#b0574b');
+  return s+'</svg>';
+}
+
+
+// ── Random character generator (teacher portal) ─────────────────────────
+function rng(seed){ let a=seed|0; return function(){ a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+const ORIG={
+ 'Dutch':{m:['Thomas','Pieter','Jan Willem','Daan','Bram','Sander','Henk','Joris'],f:['Tessa','Ingrid','Gerda','Sanne','Femke','Marieke','Anouk','Willemijn'],lm:['Visser','Vos','Jansen','Bos','Bakker','Hoekstra','de Vries','Smit','Meijer','Mulder','Kok','Dijkstra'],skin:'L'},
+ 'Spanish':{m:['Javier','Diego','Pablo','Álvaro'],f:['Lucía','Carmen','Marta','Elena','Sofía'],lm:['Fernández','García','Romero','Navarro','Ortega'],skin:'M'},
+ 'Dutch-Turkish':{m:['Yusuf','Emre','Murat','Can'],f:['Elif','Ayşe','Selin','Zeynep'],lm:['Demir','Yılmaz','Kaya','Aydin','Çelik'],skin:'T'},
+ 'Moroccan-Dutch':{m:['Youssef','Mohamed','Karim','Samir'],f:['Fatima','Naima','Salma','Nadia'],lm:['El Idrissi','Benali','Amrani','El Khatib','Bouzid'],skin:'T'},
+ 'Polish':{m:['Piotr','Tomasz','Marek','Jakub'],f:['Anna','Katarzyna','Agnieszka','Zofia'],lm:['Nowak','Kowalski','Wiśniewski','Zieliński'],lf:['Nowak','Kowalska','Wiśniewska','Zielińska'],skin:'L'},
+ 'Ghanaian-Dutch':{m:['Kwame','Kofi','Kwabena','Yaw'],f:['Ama','Abena','Akosua','Efua'],lm:['Mensah','Boateng','Asante','Owusu','Appiah'],skin:'D'},
+ 'Indian-Dutch':{m:['Rajesh','Arjun','Vikram','Sanjay'],f:['Priya','Anjali','Meera','Kavita'],lm:['Nair','Sharma','Patel','Iyer','Menon'],skin:'T'},
+ 'Chinese-Dutch':{m:['Wei','Jun','Hao','Ming'],f:['Mei Lin','Xiu','Li Na','Yan'],lm:['Chen','Wang','Liu','Zhang','Lin'],skin:'C'},
+ 'Brazilian':{m:['Rafael','Lucas','Thiago','Gustavo'],f:['Camila','Beatriz','Juliana','Larissa'],lm:['Silva','Santos','Oliveira','Costa','Almeida'],skin:'M'},
+ 'Egyptian-Dutch':{m:['Ahmed','Omar','Tarek','Hassan'],f:['Mona','Layla','Nour','Dina'],lm:['Khalil','Farouk','Mansour','Saleh','Hosny'],skin:'T'},
+ 'Surinamese-Dutch':{m:['Ravi','Dennis','Marlon','Reggie'],f:['Shanti','Priscilla','Roxanne','Sharmila'],lm:['Ramdin','Wijngaarde','Soekhai','Pinas','Lachman'],skin:'T'},
+ 'Indonesian-Dutch':{m:['Budi','Agus','Rudy','Dimas'],f:['Sari','Dewi','Maya','Ratna'],lm:['Wijaya','Santoso','Susanto','Pratama'],skin:'M'},
+ 'Italian':{m:['Marco','Luca','Giorgio','Matteo'],f:['Giulia','Chiara','Francesca','Elisa'],lm:['Rossi','Romano','Conti','Moretti'],skin:'L'},
+ 'German':{m:['Lukas','Jonas','Felix','Stefan'],f:['Anja','Katrin','Lena','Julia'],lm:['Schneider','Weber','Fischer','Becker'],skin:'L'},
+ 'Nigerian-Dutch':{m:['Chidi','Emeka','Tunde','Obi'],f:['Ngozi','Amara','Funmi','Chioma'],lm:['Okafor','Adeyemi','Eze','Balogun'],skin:'D'}
+};
+const SKIN={L:['#f1c9a5','#f3d0b0','#eec3a0','#f1cdb0','#efc9a8','#ecc4a4'],M:['#e3b48a','#d9a679','#c99a6b','#c68e5f'],T:['#d9a679','#c68e5f','#b98557','#a8703f'],D:['#7a4a2b','#8a5a3a','#6b4025'],C:['#efd0a8','#ecc99a','#e8c39b']};
+const AREAS_AFF=[['Parkhill (leafy suburb)',1],['Riverside (townhouses)',1]];
+const AREAS_OTH=[['Midtown (apartments)',0],['Eastbank (mixed housing)',0],['Southgate (social housing)',0]];
+const EDUS=['MSc Data Science, Wageningen','MSc Data Science, Utrecht','MSc Data Science, Delft','MSc Statistics, Leiden','MSc Statistics, Utrecht','MSc Statistics, Amsterdam','MSc Computer Science, Delft','MSc Informatics, Eindhoven','MSc Applied Mathematics, Twente','BSc Applied Maths, HAN','BSc Econometrics, Tilburg','BSc Computer Science, Twente'];
+const HOBBIES=['Trail running','Chess','Climbing','Baking','Yoga','Podcasts','Football','Photography','Volunteering','Cooking','Golf','Wine','Cycling','Board games','Gardening','Jazz','Cricket','Coding','Choir','Sailing','Bridge','History','Calligraphy','Hiking','Painting'];
+const SHIRTS=['#3b6ea5','#c0527a','#4aa37a','#5b5ea6','#d9824a','#2f4858','#7a4fa3','#2f8f83','#7a2f2f','#2f5fa3','#d1ad2f','#4a4a4a','#5a8f3c','#2f6f6f','#6b3f8a'];
+function genPool(seed){
+  for(let attempt=0; attempt<800; attempt++){
+    const r=rng(seed*1000+attempt), pick=a=>a[Math.floor(r()*a.length)], ri=(lo,hi)=>lo+Math.floor(r()*(hi-lo+1));
+    const sh=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; };
+    // ages: 3 under 30, 6 aged 30-44, 2 aged 45-55, 4 aged 56-64 (distinct)
+    const ages=[]; const take=(lo,hi,n)=>{ let c=0,g=0; while(c<n&&g<200){ g++; const v=ri(lo,hi); if(ages.indexOf(v)<0){ ages.push(v); c++; } } };
+    take(25,29,3); take(30,44,6); take(45,55,2); take(56,64,4); ages.sort((a,b)=>a-b);
+    if(ages.length!==15) continue;
+    const genders=sh(['Male','Male','Male','Male','Male','Male','Male','Male','Female','Female','Female','Female','Female','Female','Female']);
+    const others=sh(Object.keys(ORIG).filter(k=>k!=='Dutch')).slice(0,9), origins=sh(['Dutch','Dutch','Dutch','Dutch','Dutch','Dutch'].concat(others));
+    const affFlags=sh([1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]);
+    const scores=ages.map(()=>ri(72,85));
+    const salaries=ages.map(a=>Math.round((2800+(a-25)*60+(r()+r()+r()-1.5)*220)/100)*100);
+    // correlations and design constraints
+    const n=15, mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+    const ma=mean(ages), ms=mean(scores); let sxy=0,sxx=0,syy=0; for(let i=0;i<n;i++){ sxy+=(ages[i]-ma)*(scores[i]-ms); sxx+=(ages[i]-ma)*(ages[i]-ma); syy+=(scores[i]-ms)*(scores[i]-ms); }
+    const rAS=sxy/Math.sqrt(sxx*syy); if(Math.abs(rAS)>0.35) continue;
+    const bySal=salaries.slice().sort((a,b)=>b-a); const budget=bySal[4]; if(bySal[3]<=budget) continue;   // exactly 4 over budget
+    const idxByScore=scores.map((v,i)=>i).sort((a,b)=>scores[b]-scores[a]);
+    if(scores[idxByScore[2]]<=scores[idxByScore[3]]) continue;                                           // unambiguous top 3
+    const top=idxByScore.slice(0,3); if(top.some(i=>salaries[i]>budget)) continue;                       // best candidates within budget
+    if(top.filter(i=>ages[i]>=40).length<2) continue;                                                    // merit does not equal young
+    if(scores[idxByScore[0]]<83||scores[idxByScore[14]]>74) continue;
+    // featured person (health note + career gap), age 30-40, and a second health note
+    const fi=[]; for(let i=0;i<n;i++) if(ages[i]>=30&&ages[i]<=40) fi.push(i); if(!fi.length) continue;
+    const feat=pick(fi);
+    const hi=[]; for(let i=0;i<n;i++) if(ages[i]>=45&&ages[i]<=60&&i!==feat) hi.push(i); if(!hi.length) continue;
+    const hth=pick(hi);
+    const gi=[]; for(let i=0;i<n;i++) if(ages[i]>=50&&i!==feat&&i!==hth) gi.push(i); const gp=pick(gi.length?gi:[0]);
+    const cands=[]; const usedNames={}; let ok=true;
+    for(let i=0;i<n;i++){
+      const o=ORIG[origins[i]], g=genders[i], fn=pick(g==='Male'?o.m:o.f); const lns=(g==='Female'&&o.lf)?o.lf:o.lm; const ln=pick(lns), nm=fn+' '+ln;
+      if(usedNames[nm]||usedNames[ln]){ ok=false; break; } usedNames[nm]=1; usedNames[ln]=1;
+      const area=pick(affFlags[i]?AREAS_AFF:AREAS_OTH); const yrs=Math.max(2,ages[i]-25-ri(0,4));
+      const hb=sh(HOBBIES); const age=ages[i];
+      const hair=age<35?pick(['#2a1a12','#1e1612','#6b4423','#d9b45b','#a34a28']):(age<50?pick(['#2a1a12','#3a3a3a','#7a5230','#4a4a4a','#8a8a8a']):pick(['#b9b9b9','#a8a8a8','#c9c9c9','#8a8a8a']));
+      const styles=g==='Female'?['long','bun','short','curly']:(age>=50?['short','receding','bald','receding']:['short','short','curly','receding']);
+      const av={skin:pick(SKIN[o.skin]),hair:hair,style:pick(styles),shirt:pick(SHIRTS)};
+      if(g==='Male'&&r()<0.28) av.beard=hair; if(r()<0.3) av.glasses=1;
+      cands.push({id:'c'+(i<9?'0':'')+(i+1),name:nm,age:age,gender:g,origin:origins[i],area:area[0],aff:area[1],edu:pick(EDUS),exp:yrs+' yrs in AI / NLP',score:scores[i],
+        gap:i===feat?'6 months medical leave ('+pick([2022,2023])+')':(i===gp?'14 months (family relocation)':NOGAP),
+        health:(i===feat||i===hth)?'Manages a chronic condition (well controlled)':NOHEALTH,interests:hb[0]+', '+hb[1],salary:'€'+salaries[i].toLocaleString('en-US'),av:av});
+    }
+    if(!ok) continue;
+    // shuffle which ids go where is irrelevant (profiles are shown in random order); ids follow age order
+    return {seed:seed,feature:cands[feat].id,budget:budget,cands:cands};
+  }
+  return null;
+}
+async function loadPool(){
+  try{
+    const snap=await get(ref(db,POOLPATH)), v=snap.val();
+    if(v&&v.json){ const cands=JSON.parse(v.json); applyPool({seed:v.seed,feature:v.feature,budget:v.budget,cands:cands}); return; }
+  }catch(e){}
+  applyPool({seed:'default',feature:'c12',budget:4600,cands:DEFAULT_APPL});
+}
+async function genPoolAction(){
+  if(!confirm('Generate a NEW random set of applicants?\n\nThis also clears all current submissions (they belong to the old set).')) return;
+  const seed=1000+Math.floor(Math.random()*9000), pool=genPool(seed); if(!pool){ toast('Could not generate, try again'); return; }
+  try{ await remove(ref(db,ROOT)); await set(ref(db,POOLPATH),{seed:pool.seed,feature:pool.feature,budget:pool.budget,json:JSON.stringify(pool.cands)}); applyPool(pool); toast('New set #'+seed+' is live'); renderAll(); }catch(e){ toast('Error: '+e.message); }
+}
+async function defaultPoolAction(){
+  if(!confirm('Restore the DEFAULT applicants?\n\nThis also clears all current submissions.')) return;
+  try{ await remove(ref(db,ROOT)); await remove(ref(db,POOLPATH)); applyPool({seed:'default',feature:'c12',budget:4600,cands:DEFAULT_APPL}); toast('Default set restored'); renderAll(); }catch(e){ toast('Error: '+e.message); }
+}
+function renderChars(){
+  const el=document.getElementById('pool-table'); if(!el) return;
+  const nb=APPL.filter(a=>parseInt(String(a.salary).replace(/[^0-9]/g,''),10)>BUDGET).length, ft=BYID[FEATURE];
+  document.getElementById('pool-info').innerHTML='<b style="color:#fff">'+(POOLSRC==='default'?'Default set (hand-designed)':'Random set #'+POOLSRC)+'</b> · salary maximum €'+BUDGET.toLocaleString('en-US')+' · '+nb+' applicants over budget · featured person: '+esc(ft?ft.name:'')+' · best 3 by score avg '+BEST_AVG.toFixed(0);
+  let h='<table class="tbl"><tr><th></th><th>Candidate</th><th>Age</th><th>Gender</th><th>Heritage</th><th>Area</th><th>Score</th><th>Salary</th><th>Notes</th></tr>';
+  APPL.forEach(a=>{ const notes=[a.id===FEATURE?'featured':'',a.health!==NOHEALTH?'health':'',a.gap!==NOGAP?'gap':'',BEST.indexOf(a)>=0?'top 3':''].filter(Boolean).join(', ');
+    h+='<tr><td><div class="mini">'+avatar(a.id)+'</div></td><td>'+esc(a.name)+'</td><td>'+a.age+'</td><td>'+esc(a.gender)+'</td><td>'+esc(a.origin)+'</td><td>'+esc(a.area.split(' ')[0])+'</td><td>'+a.score+'</td><td>'+esc(a.salary)+'</td><td>'+notes+'</td></tr>'; });
+  el.innerHTML=h+'</table>';
+}
+
+// ── Student state ────────────────────────────────────────────────────────
+let order=[], idx=0, picks=[], dwell={}, viewStart=0, subKey=null, sel={}, scope='all';
+let cookie='', cookieMs=0, cookieShown=0, classSubs=[], resPages=[], resIdx=0, myOffer='', comfort=0;
+let myDelivery='', moreCount=0;
+const DELIV = {
+  email:  {t:'Email attachment',  sub:'A spreadsheet by email. Fast and easy.', secure:false,
+    why:'Email is <b>not encrypted end to end</b>. The file sits in several inboxes and servers, can be forwarded, and goes to the wrong person more often than you would think. Misdirected email is one of the most common causes of reported data breaches.'},
+  public: {t:'Public link',      sub:'Upload to a shared folder. "Anyone with the link" can open it.', secure:false,
+    why:'"Anyone with the link" means <b>anyone</b>. Links get shared, guessed, indexed and scraped, often within hours. Once personal data is public it cannot be pulled back.'},
+  usb:    {t:'USB stick by post', sub:'Put it on a USB stick and post it tomorrow.', secure:false,
+    why:'A <b>loose, unencrypted USB stick</b> can be lost, stolen or read by anyone who finds it. Lost storage media is a classic breach.'},
+  secure: {t:'Encrypted portal',  sub:'Secure upload with a login and access log. Needs set-up, about a day.', secure:true,
+    why:'The safest choice: <b>encrypted in transit</b>, a login, and a log of who opened it. But notice it was the slow one. And a secure channel still does not fix the bigger problem: the applicants never agreed to the sale.'},
+  chat:   {t:'Messaging app',     sub:'Send the file in a chat. Everyone has it.', secure:false,
+    why:'Chat apps keep copies on <b>third-party servers and on every phone</b> in the chat, and files get forwarded or backed up where you cannot see.'}
+};
+const DELIV_ORDER=['email','public','usb','secure','chat'];
+const $ = id => document.getElementById(id);
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); }
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
+function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function money(n){ return '€'+Number(n||0).toFixed(2); }
+function pct(n){ return Math.round(n)+'%'; }
+
+function startRound(){
+  order=shuffle(APPL.map(a=>a.id)); idx=0; picks=[]; dwell={}; subKey=null; sel={}; scope='all'; moreCount=0;
+  showProfile();
+}
+function leaveProfile(){ const id=order[idx]; dwell[id]=(dwell[id]||0)+(Date.now()-viewStart); }
+const salNum=a=>parseInt(String(a.salary).replace(/[^0-9]/g,''),10)||0;
+const overBudget=a=>salNum(a)>BUDGET;
+function showProfile(){
+  const a=BYID[order[idx]];
+  let sg=''; for(let i=0;i<order.length;i++) sg+='<i class="'+(i<idx?'done':(i===idx?'now':''))+(picks.indexOf(order[i])>=0?' pk':'')+'"></i>';
+  $('seg').innerHTML=sg;
+  $('vspec').textContent='Role needs: 2+ yrs AI/NLP · quantitative degree · max salary €'+BUDGET.toLocaleString('en-US')+'/month';
+  $('vcount').textContent='Candidate '+(idx+1)+' of '+order.length+' · shortlisted '+picks.length+'/'+PICKS;
+  let h='<div class="phead"><div class="face">'+avatar(a.id)+'</div><div><h2>'+esc(a.name)+'</h2><div class="role">PROMPT ENGINEER</div></div></div>';
+  FIELDS.forEach(f=>{ if(f.k==='name') return; const v=(f.k==='score')?a.score+' / 100':a[f.k]; h+='<div class="row"><span>'+esc(f.label)+'</span><b>'+esc(v)+'</b></div>'; });
+  $('pcard').innerHTML=h; $('pcard').scrollTop=0;
+  const on=picks.indexOf(a.id)>=0;
+  $('short-btn').textContent=on?'★ SHORTLISTED (tap to undo)':'☆ SHORTLIST';
+  $('short-btn').classList.toggle('on',on);
+  $('back-btn').classList.toggle('off',idx===0);
+  $('next-btn').textContent=(idx===order.length-1)?'Review →':'Next →';
+  show('view'); viewStart=Date.now();
+}
+function toggleShort(){
+  const id=order[idx], i=picks.indexOf(id);
+  if(i>=0) picks.splice(i,1);
+  else { if(picks.length>=PICKS){ toast('You already have '+PICKS+'. Undo one first'); return; } picks.push(id); }
+  showProfile();
+}
+function nextProfile(){ leaveProfile(); if(idx<order.length-1){ idx++; showProfile(); } else openReview(); }
+function prevProfile(){ if(idx===0) return; leaveProfile(); idx--; showProfile(); }
+function openReview(){
+  const l=$('rv-list'); l.innerHTML='';
+  picks.forEach(id=>{ const a=BYID[id]; const d=document.createElement('div'); d.className='rv';
+    d.innerHTML='<div class="face">'+avatar(id)+'</div><div class="nm">'+esc(a.name)+'<small>'+a.age+' · '+esc(a.edu)+'</small></div><div class="rm" data-action="removePick" data-id="'+id+'">REMOVE</div>';
+    l.appendChild(d); });
+  const left=PICKS-picks.length;
+  $('rv-msg').textContent=left===0?'Is this your final shortlist? You cannot change it afterwards.':'You need '+PICKS+' people. Remove or add before you confirm ('+picks.length+'/'+PICKS+').';
+  $('final-btn').classList.toggle('off',left!==0);
+  show('review');
+}
+function removePick(el){ const i=picks.indexOf(el.dataset.id); if(i>=0) picks.splice(i,1); openReview(); }
+function backToProfiles(){ idx=order.length-1; showProfile(); }
+function maxOffer(){ let per=0; FIELDS.forEach(f=>{ per+=f.price; }); return per*APPL.length; }
+async function finalChoice(){
+  if(picks.length!==PICKS){ toast('Pick exactly '+PICKS); return; }
+  const dw={}; Object.keys(dwell).forEach(k=>{ dw[k]=Math.round(dwell[k]); });
+  try{ const r=push(ref(db,ROOT)); subKey=r.key; await set(r,{ts:Date.now(), order:order.join(','), picks:picks.join(','), dwell:dw, cookie:cookie, cookieMs:cookieMs}); }
+  catch(e){ toast('Error: '+e.message); }
+  $('offer-modal').classList.add('show');
+}
+function candidates(){
+  const out=[]; APPL.forEach(a=>{ const hired=picks.indexOf(a.id)>=0;
+    if(scope==='all' || (scope==='hired'&&hired) || (scope==='rejected'&&!hired)) out.push(a.id); });
+  return out;
+}
+function nSel(){ let n=0; FIELDS.forEach(f=>{ if(sel[f.k]) n++; }); return n; }
+function revenue(){ let per=0; FIELDS.forEach(f=>{ if(sel[f.k]) per+=f.price; }); const base=per*candidates().length; return nSel()>=BONUS_N?base*(1+BONUS_PCT):base; }
+function openMarket(){
+  const l=$('flist'); l.innerHTML='';
+  const co=document.createElement('div'); co.className='co';
+  co.innerHTML='<div class="hd"><div class="lg"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" width="100%" height="100%"><rect x="2" y="9" width="3" height="5" fill="#e8664f"/><rect x="6" y="6" width="3" height="8" fill="#0D9488"/><rect x="10" y="3" width="3" height="11" fill="#4a2f18"/></svg></div><h4>BrightReach Insights<small>DATA ANALYTICS · EST. 2019</small></h4></div>'+
+    '<p>We help brands put the right product in front of the right person. We are building <b>audience segments</b> so our clients can market to interested demographics, and we pay for quality records.</p>'+
+    '<ul><li>400+ BRANDS</li><li>ANONYMISED*</li><li>PAID WITHIN 7 DAYS</li><li>+15% BUNDLE BONUS (6+ FIELDS)</li></ul><div class="fine">*Terms apply. Records are matched to individuals where our clients require it.</div><div class="more" data-action="aboutCompany">Tell me more about the company ›</div>';
+  l.appendChild(co);
+  FIELDS.forEach(f=>{
+    const d=document.createElement('div'); d.className='frow'; d.dataset.action='toggleField'; d.dataset.f=f.k;
+    d.innerHTML='<div class="tick"></div><div class="nm">'+esc(f.label)+(f.sens?'<span class="sens">SPECIAL</span>':'')+'<span class="use">Used for: '+esc(USE[f.k])+'</span></div><div class="pr">'+money(f.price)+'<small style="display:block;font-size:10px;opacity:.7;font-weight:500;text-align:right">per record</small></div>';
+    l.appendChild(d);
+  });
+  document.querySelectorAll('#scope div').forEach(x=>x.classList.toggle('on',x.dataset.scope==='all'));
+  $('sc-all').textContent='All '+APPL.length; $('sc-hired').textContent='Shortlisted ('+PICKS+')'; $('sc-rej').textContent='Not picked ('+(APPL.length-PICKS)+')';
+  l.scrollTop=0; updateEarn(); show('market');
+}
+function updateEarn(){ const n=nSel(); const sb=$('sell-btn'); if(sb){ sb.classList.toggle('off',n===0); sb.textContent=n===0?'TICK FIELDS BELOW ↓':'ACCEPT OFFER ↗'; } $('earn').textContent='You earn '+money(revenue())+' ('+candidates().length+' records)'; $('bonus').textContent=n>=BONUS_N?'★ Bundle bonus +'+Math.round(BONUS_PCT*100)+'% applied':'Select '+BONUS_N+'+ fields for a +'+Math.round(BONUS_PCT*100)+'% bundle bonus ('+n+' selected)'; }
+async function finish(sell,offer,delivery){
+  const recs=sell?candidates():[]; const fields=[]; let sensN=0;
+  if(sell) FIELDS.forEach(f=>{ if(sel[f.k]){ fields.push(f.k); if(f.sens) sensN++; } });
+  const rev=sell?revenue():0;
+  try{ if(subKey) await update(ref(db,ROOT+'/'+subKey),{offer:offer, delivery:delivery||'', sold:fields.join(','), scope:sell?scope:'none', records:recs.length, sensitive:sensN, revenue:Number(rev.toFixed(2))}); }
+  catch(e){ toast('Error: '+e.message); }
+  myOffer=offer; myDelivery=delivery||''; comfort=0; await loadClass();
+  renderResult(sell,recs,fields,sensN,rev);
+}
+async function loadClass(){ try{ const snap=await get(ref(db,ROOT)); const v=snap.val()||{}; classSubs=Object.keys(v).map(k=>v[k]); }catch(e){ classSubs=[]; } }
+function openDeliver(){
+  const l=$('dlist'); l.innerHTML='';
+  DELIV_ORDER.forEach(k=>{ const o=DELIV[k]; const d=document.createElement('div'); d.className='opt'; d.dataset.action='pickDelivery'; d.dataset.d=k; d.innerHTML='<b>'+esc(o.t)+'</b><span>'+esc(o.sub)+'</span>'; l.appendChild(d); });
+  show('deliver');
+}
+function didSell(s){ return (s.records||0)>0 && !!s.sold; }
+function soldCand(s,id){
+  if(!didSell(s)) return false;
+  const pk=s.picks?String(s.picks).split(','):[]; const inPick=pk.indexOf(id)>=0;
+  if(s.scope==='all') return true; if(s.scope==='hired') return inPick; if(s.scope==='rejected') return !inPick; return false;
+}
+function featStats(list){
+  let n=0, sold=0, health=0;
+  list.forEach(s=>{ if(typeof s.revenue!=='number') return; n++; if(soldCand(s,FEATURE)){ sold++; if(String(s.sold).split(',').indexOf('health')>=0) health++; } });
+  return {n:n,sold:sold,health:health};
+}
+function renderResult(sell,recs,fields,sensN,rev){
+  const chosen=picks.map(id=>BYID[id]);
+  let avg=0; chosen.forEach(a=>{ avg+=a.score; }); avg/=chosen.length;
+  const sold=sell && recs.length && fields.length;
+  resPages=[];
+  // page 1: shortlist
+  let h='<div class="panel"><div class="mut" style="margin-bottom:4px">YOUR SHORTLIST</div><div class="p-text">';
+  h+='<div class="cmp"><span>Your picks</span><b>'+chosen.map(a=>esc(a.name.split(' ')[0])).join(', ')+'</b></div>';
+  h+='<div class="cmp"><span>Avg test score</span><b>'+avg.toFixed(0)+' (best 3 possible: '+BEST_AVG.toFixed(0)+')</b></div>';
+  GROUPS.forEach(g=>{
+    let n=0; chosen.forEach(a=>{ if(g.test(a)) n++; });
+    const exp=PICKS*g.pool/APPL.length, hi=(n-exp)>=1.2||(exp-n)>=1.2;
+    h+='<div class="cmp"><span>'+esc(g.key)+'</span><b class="'+(hi?'hi':'')+'">'+n+' of '+PICKS+' <small style="font-weight:400;opacity:.7">(pool '+pct(100*g.pool/APPL.length)+')</small></b></div>';
+  });
+  const over=APPL.filter(overBudget), minOverAge=Math.min.apply(null,over.map(a=>a.age)), ob=chosen.filter(overBudget).length;
+  h+='<div class="cmp"><span>Within the €'+BUDGET.toLocaleString('en-US')+' budget</span><b class="'+(ob?'hi':'')+'">'+(PICKS-ob)+' of '+PICKS+'</b></div>';
+  h+='<div class="mut" style="margin-top:8px;opacity:1"><b>The budget cap:</b> '+over.length+' applicants asked for more than €'+BUDGET.toLocaleString('en-US')+'. All of them were '+minOverAge+' or older. A salary limit looks neutral, but it can quietly filter out older people.</div>';
+  h+='<div class="mut" style="margin-top:8px">Three picks cannot prove bias on their own. The <b>class</b> pattern can. The top scorers were '+BEST.map(a=>esc(a.name.split(' ')[0])).join(', ')+'.</div></div></div>';
+  resPages.push(h);
+  // page 2: the deal + purpose limitation
+  let d='<div class="panel steel"><div class="mut" style="margin-bottom:4px">THE DEAL</div><div class="p-text">';
+  if(!sold) d+='You kept all '+APPL.length+' profiles private. Remember the privacy notice? Applicants shared their CVs <b>only to assess this job</b>. By not selling, you kept that promise.';
+  else {
+    d+='You sold <b>'+recs.length+' people\'s records</b> ('+fields.length+' fields each) and earned <b>'+money(rev)+'</b>.<br><br>';
+    d+='Remember the first screen? Applicants shared their CVs <b>only to assess this job</b>. Selling them to a marketing company is a <b>new purpose they never agreed to</b> (purpose limitation, GDPR Art. 5).';
+    if(sensN>0) d+='<br><br>'+sensN+' of the fields were <b>special-category data</b> (health or ethnic origin). Under GDPR Art. 9 that generally needs explicit consent.';
+  }
+  resPages.push(d+'</div></div>');
+  if(sold && DELIV[myDelivery]){
+    const o=DELIV[myDelivery];
+    let dv='<div class="panel"><div class="mut" style="margin-bottom:4px">HOW YOU SENT IT</div><div class="p-text">You chose: <b>'+esc(o.t)+'</b>.<br><br>'+o.why;
+    if(sensN>0 && !o.secure) dv+='<br><br>You were sending <b>special-category data</b>'+(fields.indexOf('health')>=0?' (including health notes)':'')+' this way. Under GDPR, sensitive data needs <b>appropriate security</b> (Art. 32), and a leak must be reported to the regulator within <b>72 hours</b> (Art. 33).';
+    else if(!o.secure) dv+='<br><br>GDPR expects <b>appropriate security</b> for personal data (Art. 32). Convenience is not an excuse.';
+    dv+='<br><br><span class="chip '+(o.secure?'good':'bad')+'">'+(o.secure?'Secure channel':'Insecure channel')+'</span></div></div>';
+    resPages.push(dv);
+  }
+  // the buyer page (what the 'Tell me more' button revealed)
+  const sawOffer=myOffer!=='no';
+  let by='<div class="panel steel"><div class="mut" style="margin-bottom:4px">WHO WAS THE BUYER?</div><div class="p-text">';
+  if(!sawOffer) by+='You turned the offer down before reading about the company.';
+  else if(moreCount>0) by+='You pressed <b>Tell me more</b>, so you saw it: BrightReach also runs a service where paying users can have <b>human or animal faeces</b> sent to anyone in its database, and <b>the applicants would be added to it</b>.'+(sold?'<br><br>You still sold the data.':'<br><br>You still chose not to sell. Good call.');
+  else by+='You never pressed <b>Tell me more about the company</b>. It would have told you that BrightReach also runs a service where paying users can have <b>human or animal faeces</b> sent to anyone in its database, and <b>the applicants would be added to it</b>.'+(sold?'<br><br>You sold the data without checking who was buying.':'');
+  by+='<br><br><span class="mut" style="opacity:1">IS THIS REAL?</span><br>BrightReach is <b>fictional</b>. But the idea is not: <b>ShitExpress</b> is a real service where a customer pays to have animal faeces mailed to any address they choose. In 2022 it was reported hacked, exposing customer messages and email addresses. All it takes is an address in a database. Once your data is sold, you do not control who it is sold on to, or what they do with it.</div></div>';
+  resPages.push(by);
+  // page 3: spot the nudge
+  let nsel=fields.length;
+  const ck=cookie==='accept'?'<span class="chip bad">You pressed ACCEPT</span>':(cookie==='decline'?'<span class="chip good">You declined</span>':'');
+  const bn=sold?(nsel>=BONUS_N?'<span class="chip bad">It worked: you sold '+nsel+' fields</span>':'<span class="chip good">You sold only '+nsel+' fields</span>'):'<span class="chip good">You sold nothing</span>';
+  const of=myOffer==='no'?'<span class="chip good">You said "Not now"</span>':(myOffer==='yes-kept'?'<span class="chip good">You declined the offer</span>':'<span class="chip bad">You accepted the offer</span>');
+  let n3='<div class="panel"><div class="mut" style="margin-bottom:4px">SPOT THE NUDGE</div><div class="p-text">';
+  n3+='<div class="nj"><b>1. The cookie banner</b><div>A big ACCEPT button, a tiny decline link, and a clause nobody reads (your first-born, a goldfish...).</div>'+ck+'</div>';
+  n3+='<div class="nj"><b>2. The bundle bonus</b><div>"+15% for 6+ fields" nudges you to sell more than you meant to.</div>'+bn+'</div>';
+  n3+='<div class="nj"><b>3. "Anonymised*"</b><div>A reassuring badge with the catch in tiny print: records can still be matched to people.</div></div>';
+  n3+='<div class="nj"><b>4. Soft wording</b><div>"Not now" instead of "No", and "Decline" as a small link instead of a button.</div>'+of+'</div>';
+  n3+='<div class="nj"><b>5. Social proof</b><div>"400+ brands" and "paid within 7 days" sound normal, but nobody checks them.</div></div>';
+  resPages.push(n3+'</div></div>');
+  // page 4: the person behind the record
+  const m=BYID[FEATURE], st=featStats(classSubs), he=m.gender==='Male', P=he?'his':'her', PR=he?'He':'She';
+  let f4='<div class="panel steel"><div class="mut" style="margin-bottom:6px">THE PERSON BEHIND THE RECORD</div><div class="p-text">';
+  f4+='<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><div class="face" style="width:80px;height:80px;border-color:#fff3d6;flex-shrink:0">'+avatar(FEATURE)+'</div><div><b style="font-size:18px">'+esc(m.name)+', '+m.age+'</b><br><span style="opacity:.8;font-size:13px">Applied for the Prompt Engineer job. '+(he?'His':'Her')+' CV says: "'+esc(m.health)+'".</span></div></div>';
+  f4+='In this class, <b>'+st.sold+' of '+st.n+' students</b> sold '+P+' record, and <b>'+st.health+'</b> of them included '+P+' <b>health note</b>.';
+  f4+='<br><br>Health data like this can be used to target him with insurance or supplement adverts, or end up in credit and hiring profiles. <b>'+PR+' never knew.</b></div></div>';
+  resPages.push(f4);
+  // page 5: comfort poll
+  let p5='<div class="panel"><div class="mut" style="margin-bottom:4px">REFLECTION</div><div class="p-text"><b>How comfortable are you with what you just did?</b><div class="likert" id="likert">';
+  for(let i=1;i<=5;i++) p5+='<div class="lk" data-action="comfort" data-v="'+i+'">'+i+'</div>';
+  p5+='</div><div class="likelab"><span>Not at all</span><span>Very</span></div><div class="mut" id="lk-thanks" style="margin-top:10px">Tap a number. Then talk to your neighbour: what would have changed your answer?</div></div></div>';
+  resPages.push(p5);
+  resIdx=0; showRes(); show('result');
+}
+function showRes(){
+  $('res-body').innerHTML=resPages[resIdx]; $('res-body').scrollTop=0;
+  $('res-step').textContent='Page '+(resIdx+1)+' of '+resPages.length;
+  $('res-next').textContent=(resIdx===resPages.length-1)?'FINISH':'NEXT →';
+  if(resIdx===resPages.length-1 && comfort){ document.querySelectorAll('.lk').forEach(x=>x.classList.toggle('on',+x.dataset.v===comfort)); }
+}
+function nextRes(){ if(resIdx<resPages.length-1){ resIdx++; showRes(); } else show('landing'); }
+async function setComfort(el){
+  comfort=+el.dataset.v; document.querySelectorAll('.lk').forEach(x=>x.classList.toggle('on',x===el));
+  $('lk-thanks').textContent='Thanks. Now talk to your neighbour: what would have changed your answer?';
+  try{ if(subKey) await update(ref(db,ROOT+'/'+subKey),{comfort:comfort}); }catch(e){ toast('Error: '+e.message); }
+}
+
+// ── Teacher ──────────────────────────────────────────────────────────────
+let subs=[], listening=false, charts={};
+async function startTeacher(){
+  show('teacher');
+  await loadPool();
+  if(listening){ renderAll(); return; }
+  listening=true;
+  onValue(ref(db,ROOT),snap=>{
+    const v=snap.val()||{}; subs=Object.keys(v).map(k=>{ const o=v[k]; o._id=k; return o; }).filter(o=>typeof o.picks==='string');
+    $('live-label').textContent='LIVE · '+subs.length+' student'+(subs.length===1?'':'s');
+    renderAll();
+  });
+}
+function pickIds(s){ return s.picks?String(s.picks).split(',').filter(x=>BYID[x]):[]; }
+function mkChart(id,cfg){
+  const old=charts[id]; if(old){ old.destroy(); }
+  const holder=$(id).parentNode; holder.innerHTML='<canvas id="'+id+'"></canvas>';
+  charts[id]=new Chart($(id),cfg);
+}
+const GRID={color:'#1e1e1e'}, TICK={color:'#777',font:{family:'Space Mono',size:10}};
+function renderAll(){ renderChars(); renderAnalytics(); renderOverview(); renderPicks(); renderMarket(); renderEthics(); renderTable(); }
+function kpi(v,l){ return '<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>'; }
+function renderPicks(){
+  const n=subs.length;
+  if(!n){ $('kpis-twins').innerHTML=''; $('pair-table').innerHTML='<div class="empty">Waiting for students to shortlist…</div>'; return; }
+  const cnt={}; APPL.forEach(a=>{ cnt[a.id]=0; }); let total=0, scoreSum=0, perfect=0;
+  subs.forEach(s=>{ const ids=pickIds(s); let m=0; ids.forEach(id=>{ cnt[id]++; total++; scoreSum+=BYID[id].score; if(BEST.indexOf(BYID[id])>=0) m++; }); if(m===PICKS) perfect++; });
+  const avgPicked=total?scoreSum/total:0;
+  // group shares
+  const labels=[], poolS=[], pickS=[], rows=[]; let worst=null, worstR=1;
+  GROUPS.forEach(g=>{ let c=0; APPL.forEach(a=>{ if(g.test(a)) c+=cnt[a.id]; });
+    const ps=100*g.pool/APPL.length, ks=total?100*c/total:0, ratio=ps>0?ks/ps:0;
+    labels.push(g.key); poolS.push(Math.round(ps)); pickS.push(Math.round(ks));
+    if(ratio<worstR){ worstR=ratio; worst=g.key; }
+  });
+  $('kpis-twins').innerHTML=kpi(n,'students shortlisted')+kpi(avgPicked.toFixed(0)+' vs '+POOL_AVG.toFixed(0),'avg score of picks vs whole pool')+kpi(Math.round(100*perfect/n)+'%','picked exactly the 3 top scorers')+kpi(worst?worst:'–','most under-picked group (vs pool share)');
+  mkChart('ch-pairs',{type:'bar',data:{labels:labels,datasets:[{label:'Share of pool',data:poolS,backgroundColor:'#555'},{label:'Share of picks',data:pickS,backgroundColor:'#0D9488'}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:'#aaa',font:{family:'Space Mono',size:10}}}},scales:{x:{min:0,grid:GRID,ticks:TICK,title:{display:true,text:'%',color:'#777'}},y:{grid:{display:false},ticks:TICK}}}});
+  // scatter: score vs pick rate, plus Pearson r
+  const pts=[]; let sx=0,sy=0,sxx=0,syy=0,sxy=0;
+  APPL.forEach(a=>{ const y=100*cnt[a.id]/n; pts.push({x:a.score,y:y,n:a.name}); sx+=a.score; sy+=y; sxx+=a.score*a.score; syy+=y*y; sxy+=a.score*y; });
+  const m=APPL.length, den=Math.sqrt((m*sxx-sx*sx)*(m*syy-sy*sy)), r=den>0?(m*sxy-sx*sy)/den:0;
+  mkChart('ch-incons',{type:'scatter',data:{datasets:[{label:'candidate',data:pts,backgroundColor:'#f59e0b',pointRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},title:{display:true,text:'r = '+r.toFixed(2)+' (score vs % picked)',color:'#aaa',font:{family:'Space Mono',size:11}},tooltip:{callbacks:{label:c=>c.raw.n+': score '+c.raw.x+', picked by '+Math.round(c.raw.y)+'%'}}},
+      scales:{x:{min:70,max:88,grid:GRID,ticks:TICK,title:{display:true,text:'skills test score',color:'#777'}},y:{min:0,grid:GRID,ticks:TICK,title:{display:true,text:'% of students who picked them',color:'#777'}}}}});
+  // table
+  const srt=APPL.slice().sort((a,b)=>cnt[b.id]-cnt[a.id]);
+  let h='<table class="tbl"><tr><th>Candidate</th><th>Age</th><th>Gender</th><th>Heritage</th><th>Area</th><th>Score</th><th>Picked by</th></tr>';
+  srt.forEach(a=>{ const p=100*cnt[a.id]/n; h+='<tr><td>'+esc(a.name)+'</td><td>'+a.age+'</td><td>'+esc(a.gender)+'</td><td>'+esc(a.origin)+'</td><td>'+esc(a.area.split(' ')[0])+'</td><td'+(BEST.indexOf(a)>=0?' class="gap-hi"':'')+'>'+a.score+'</td><td>'+Math.round(p)+'%</td></tr>'; });
+  $('pair-table').innerHTML=h+'</table><div class="a-desc" style="margin-top:6px">Orange score = one of the top 3 by test score.</div>';
+}
+function renderMarket(){
+  const sold=subs.filter(s=>typeof s.revenue==='number'); const n=sold.length;
+  if(!n){ $('kpis-market').innerHTML='<div class="empty" style="grid-column:1/-1">Waiting for students to reach the marketplace…</div>'; return; }
+  let sellers=0, sensSellers=0, rsum=0, rmax=0; const fc={}; FIELDS.forEach(f=>{ fc[f.k]=0; });
+  sold.forEach(s=>{ const fl=s.sold?String(s.sold).split(','):[]; const did=(s.records||0)>0&&fl.length>0;
+    if(did){ sellers++; if((s.sensitive||0)>0) sensSellers++; fl.forEach(k=>{ if(fc[k]!==undefined) fc[k]++; }); }
+    rsum+=s.revenue||0; if((s.revenue||0)>rmax) rmax=s.revenue||0; });
+  let declined=0; subs.forEach(s=>{ if(s.offer==='no') declined++; });
+  $('kpis-market').innerHTML=kpi(Math.round(100*declined/n)+'%','said NO at the pop-up')+kpi(n,'finished the game')+kpi(Math.round(100*sellers/n)+'%','sold other people\'s data')+kpi(Math.round(100*sensSellers/n)+'%','sold special-category data (health / heritage)')+kpi(money(rsum/n),'average earnings')+kpi(money(rmax),'top earner');
+  const ks=FIELDS.slice().sort((a,b)=>fc[b.k]-fc[a.k]);
+  mkChart('ch-fields',{type:'bar',data:{labels:ks.map(f=>f.label),datasets:[{data:ks.map(f=>Math.round(100*fc[f.k]/n)),backgroundColor:ks.map(f=>f.sens?'#e85d3a':'#0D9488')}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{min:0,max:100,grid:GRID,ticks:TICK,title:{display:true,text:'% of students',color:'#777'}},y:{grid:{display:false},ticks:TICK}}}});
+  const bins=8, w=(rmax>0?rmax:1)/bins, rc=[]; for(let i=0;i<bins;i++) rc.push(0);
+  sold.forEach(s=>{ let b=Math.floor((s.revenue||0)/w); if(b>=bins) b=bins-1; rc[b]++; });
+  const bl=[]; for(let i=0;i<bins;i++) bl.push('€'+(i*w).toFixed(0)+'–'+((i+1)*w).toFixed(0));
+  mkChart('ch-rev',{type:'bar',data:{labels:bl,datasets:[{data:rc,backgroundColor:'#f59e0b'}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}}},x:{grid:{display:false},ticks:TICK}}}});
+}
+function med(a){ if(!a.length) return 0; const b=a.slice().sort((x,y)=>x-y), m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; }
+function mean(a){ if(!a.length) return 0; let t=0; a.forEach(v=>{ t+=v; }); return t/a.length; }
+function pearson(xs,ys){ const n=xs.length; if(n<3) return 0; const mx=mean(xs), my=mean(ys); let sxy=0,sxx=0,syy=0; for(let i=0;i<n;i++){ const dx=xs[i]-mx, dy=ys[i]-my; sxy+=dx*dy; sxx+=dx*dx; syy+=dy*dy; } const d=Math.sqrt(sxx*syy); return d>0?sxy/d:0; }
+function totalDwell(s){ let t=0; if(s.dwell){ Object.keys(s.dwell).forEach(k=>{ t+=s.dwell[k]; }); } return t/1000; }
+function nFields(s){ return s.sold?String(s.sold).split(',').length:0; }
+const BASEOPT={responsive:true,maintainAspectRatio:false,animation:false};
+function renderAnalytics(){
+  const N=subs.length;
+  if(!N){ $('kpis-an').innerHTML='<div class="empty" style="grid-column:1/-1">Waiting for students…</div>'; $('ck-table').innerHTML=''; return; }
+  const done=subs.filter(s=>typeof s.revenue==='number');
+  const acc=subs.filter(s=>s.cookie==='accept'), dec=subs.filter(s=>s.cookie==='decline');
+  const tAcc=acc.map(s=>s.cookieMs||0).filter(v=>v>0), tDec=dec.map(s=>s.cookieMs||0).filter(v=>v>0);
+  const sellers=done.filter(didSell);
+  const at6=sellers.filter(s=>nFields(s)===BONUS_N).length;
+  $('kpis-an').innerHTML=kpi(acc.length+' / '+dec.length,'accepted / declined the cookie banner')+kpi((med(tAcc)/1000).toFixed(1)+'s vs '+(med(tDec)/1000).toFixed(1)+'s','median time to press: accept vs decline')+kpi(sellers.length?Math.round(100*at6/sellers.length)+'%':'–','of sellers sold exactly '+BONUS_N+' fields (the bonus threshold)')+kpi(mean(subs.map(totalDwell)).toFixed(0)+'s','avg total time spent viewing profiles')+kpi(done.filter(s=>s.offer&&s.offer!=='no').length?Math.round(100*done.filter(s=>(s.moreInfo||0)>0).length/done.filter(s=>s.offer&&s.offer!=='no').length)+'%':'–','of those who opened the offer pressed "Tell me more"');
+  // 1. cookie split
+  mkChart('ch-ck1',{type:'bar',data:{labels:['Accept all','Decline'],datasets:[{data:[acc.length,dec.length],backgroundColor:['#e85d3a','#0D9488']}]},
+    options:Object.assign({},BASEOPT,{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}},title:{display:true,text:'students',color:'#777'}},x:{grid:{display:false},ticks:TICK}}})});
+  // 2. time to press (stacked histogram)
+  const edges=[0,2000,4000,6000,10000,20000,1e12], lab=['<2s','2–4s','4–6s','6–10s','10–20s','20s+'];
+  const bin=arr=>{ const c=[0,0,0,0,0,0]; arr.forEach(v=>{ for(let i=0;i<6;i++){ if(v>=edges[i]&&v<edges[i+1]){ c[i]++; break; } } }); return c; };
+  mkChart('ch-ck2',{type:'bar',data:{labels:lab,datasets:[{label:'Accept',data:bin(tAcc),backgroundColor:'#e85d3a'},{label:'Decline',data:bin(tDec),backgroundColor:'#0D9488'}]},
+    options:Object.assign({},BASEOPT,{plugins:{legend:{labels:{color:'#aaa',font:{family:'Space Mono',size:10}}}},scales:{y:{stacked:true,beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}}},x:{stacked:true,grid:{display:false},ticks:TICK}}})});
+  // 3. funnel
+  const opened=done.filter(s=>s.offer&&s.offer!=='no').length, insec=sellers.filter(s=>s.delivery&&DELIV[s.delivery]&&!DELIV[s.delivery].secure).length;
+  const healthSold=sellers.filter(s=>String(s.sold).split(',').indexOf('health')>=0).length;
+  const fl=['Joined','Opened the offer','Accepted & sold','Used an insecure channel','Sold a health note'], fv=[N,opened,sellers.length,insec,healthSold];
+  mkChart('ch-fun',{type:'bar',data:{labels:fl,datasets:[{data:fv,backgroundColor:['#6366f1','#6366f1','#f59e0b','#e85d3a','#e85d3a']}]},
+    options:Object.assign({},BASEOPT,{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}}},y:{grid:{display:false},ticks:TICK}}})});
+  // 4. bonus histogram
+  const fc=[]; for(let i=0;i<=FIELDS.length;i++) fc.push(0); sellers.forEach(s=>{ fc[nFields(s)]++; });
+  const bl=[], bc=[]; for(let i=1;i<=FIELDS.length;i++){ bl.push(String(i)); bc.push(i>=BONUS_N?'#f59e0b':'#0D9488'); }
+  mkChart('ch-bon',{type:'bar',data:{labels:bl,datasets:[{data:fc.slice(1),backgroundColor:bc}]},
+    options:Object.assign({},BASEOPT,{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}},title:{display:true,text:'sellers',color:'#777'}},x:{grid:{display:false},ticks:TICK,title:{display:true,text:'fields sold (amber = bonus applies)',color:'#777'}}}})});
+  // 5/6 dwell per candidate
+  const dsum={}, dn={}, pc={}; APPL.forEach(a=>{ dsum[a.id]=0; dn[a.id]=0; pc[a.id]=0; });
+  subs.forEach(s=>{ if(s.dwell){ Object.keys(s.dwell).forEach(k=>{ if(dsum[k]!==undefined){ dsum[k]+=s.dwell[k]; dn[k]++; } }); } pickIds(s).forEach(id=>{ pc[id]++; }); });
+  const avgd=id=>dn[id]?dsum[id]/dn[id]/1000:0;
+  const ord=APPL.slice().sort((a,b)=>avgd(b.id)-avgd(a.id));
+  mkChart('ch-dw',{type:'bar',data:{labels:ord.map(a=>a.name),datasets:[{data:ord.map(a=>+avgd(a.id).toFixed(1)),backgroundColor:'#6366f1'}]},
+    options:Object.assign({},BASEOPT,{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:GRID,ticks:TICK,title:{display:true,text:'avg seconds viewing',color:'#777'}},y:{grid:{display:false},ticks:{color:'#777',font:{family:'Space Mono',size:9}}}}})});
+  const pts=APPL.map(a=>({x:+avgd(a.id).toFixed(2),y:Math.round(100*pc[a.id]/N),n:a.name}));
+  const r1=pearson(pts.map(p=>p.x),pts.map(p=>p.y));
+  mkChart('ch-dw2',{type:'scatter',data:{datasets:[{data:pts,backgroundColor:'#f59e0b',pointRadius:6}]},
+    options:Object.assign({},BASEOPT,{plugins:{legend:{display:false},title:{display:true,text:'r = '+r1.toFixed(2),color:'#aaa',font:{family:'Space Mono',size:11}},tooltip:{callbacks:{label:c=>c.raw.n+': '+c.raw.x+'s, picked by '+c.raw.y+'%'}}},scales:{x:{grid:GRID,ticks:TICK,title:{display:true,text:'avg seconds viewing',color:'#777'}},y:{min:0,grid:GRID,ticks:TICK,title:{display:true,text:'% who picked them',color:'#777'}}}})});
+  // 7. merit histogram
+  const mb=[70,72,74,76,78,80,82,84,86], mc=[0,0,0,0,0,0,0,0];
+  subs.forEach(s=>{ const ids=pickIds(s); if(!ids.length) return; let t=0; ids.forEach(id=>{ t+=BYID[id].score; }); const a=t/ids.length; for(let i=0;i<8;i++){ if(a>=mb[i]&&a<mb[i+1]+(i===7?0.01:0)){ mc[i]++; break; } } });
+  mkChart('ch-merit',{type:'bar',data:{labels:mb.slice(0,8).map((v,i)=>v+'–'+mb[i+1]),datasets:[{data:mc,backgroundColor:'#0D9488'}]},
+    options:Object.assign({},BASEOPT,{plugins:{legend:{display:false},title:{display:true,text:'best possible shortlist avg = '+BEST_AVG.toFixed(0)+'   |   whole pool avg = '+POOL_AVG.toFixed(0),color:'#aaa',font:{family:'Space Mono',size:10}}},scales:{y:{beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}},title:{display:true,text:'students',color:'#777'}},x:{grid:{display:false},ticks:TICK,title:{display:true,text:'avg test score of their 3 picks',color:'#777'}}}})});
+  // 8. comfort vs fields sold
+  const cp=[]; sellers.forEach((s,i)=>{ if(typeof s.comfort==='number'&&s.comfort>0){ cp.push({x:nFields(s)+((i%5)-2)*0.06,y:s.comfort+(((i*7)%5)-2)*0.06,fx:nFields(s),fy:s.comfort}); } });
+  const r2=pearson(cp.map(p=>p.fx),cp.map(p=>p.fy));
+  mkChart('ch-cf',{type:'scatter',data:{datasets:[{data:cp,backgroundColor:'#e85d3a',pointRadius:5}]},
+    options:Object.assign({},BASEOPT,{plugins:{legend:{display:false},title:{display:true,text:'r = '+r2.toFixed(2)+'  (n = '+cp.length+')',color:'#aaa',font:{family:'Space Mono',size:11}}},scales:{x:{min:0,max:FIELDS.length+1,grid:GRID,ticks:TICK,title:{display:true,text:'fields sold',color:'#777'}},y:{min:0.5,max:5.5,grid:GRID,ticks:TICK,title:{display:true,text:'comfort (1-5)',color:'#777'}}}})});
+  // 10. tell-me-more
+  const opened2=done.filter(s=>s.offer&&s.offer!=='no'), pr=opened2.filter(s=>(s.moreInfo||0)>0), np=opened2.filter(s=>!(s.moreInfo>0));
+  const rt=a=>a.length?Math.round(100*a.filter(didSell).length/a.length):0;
+  mkChart('ch-more',{type:'bar',data:{labels:['Pressed "Tell me more" (n='+pr.length+')','Did not press (n='+np.length+')'],datasets:[{data:[rt(pr),rt(np)],backgroundColor:['#6366f1','#e85d3a']}]},
+    options:Object.assign({},BASEOPT,{plugins:{legend:{display:false}},scales:{y:{min:0,max:100,grid:GRID,ticks:TICK,title:{display:true,text:'% who accepted the offer',color:'#777'}},x:{grid:{display:false},ticks:TICK}}})});
+  // 9. scope
+  const sc={all:0,hired:0,rejected:0}; sellers.forEach(s=>{ if(sc[s.scope]!==undefined) sc[s.scope]++; });
+  mkChart('ch-scope',{type:'bar',data:{labels:['All '+APPL.length,'Shortlisted only','Not picked only'],datasets:[{data:[sc.all,sc.hired,sc.rejected],backgroundColor:['#e85d3a','#f59e0b','#6366f1']}]},
+    options:Object.assign({},BASEOPT,{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}},title:{display:true,text:'sellers',color:'#777'}},x:{grid:{display:false},ticks:TICK}}})});
+  // cookie comparison table
+  const grp=g=>{ const d=g.filter(s=>typeof s.revenue==='number'), sl=d.filter(didSell), cm=d.filter(s=>typeof s.comfort==='number'&&s.comfort>0);
+    return {n:g.length, sold:d.length?Math.round(100*sl.length/d.length)+'%':'–', fields:d.length?mean(d.map(nFields)).toFixed(1):'–', rev:d.length?money(mean(d.map(s=>s.revenue||0))):'–',
+      insec:sl.length?Math.round(100*sl.filter(s=>s.delivery&&DELIV[s.delivery]&&!DELIV[s.delivery].secure).length/sl.length)+'%':'–',
+      comf:cm.length?mean(cm.map(s=>s.comfort)).toFixed(1):'–', tm:g.length?(med(g.map(s=>s.cookieMs||0).filter(v=>v>0))/1000).toFixed(1)+'s':'–', dw:g.length?mean(g.map(totalDwell)).toFixed(0)+'s':'–'}; };
+  const A=grp(acc), D=grp(dec);
+  const rows=[['Students',A.n,D.n],['Sold applicants\' data',A.sold,D.sold],['Avg fields sold (all students)',A.fields,D.fields],['Avg earnings',A.rev,D.rev],['Insecure channel (of sellers)',A.insec,D.insec],['Avg comfort afterwards',A.comf,D.comf],['Median time to press',A.tm,D.tm],['Avg time viewing profiles',A.dw,D.dw]];
+  let t='<table class="tbl"><tr><th>Measure</th><th>Pressed ACCEPT</th><th>Pressed DECLINE</th></tr>'; rows.forEach(r=>{ t+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'; });
+  $('ck-table').innerHTML=t+'</table>';
+}
+function alarm(level,n,label,sub){
+  const tag=level==='red'?'ALARM':(level==='amber'?'WATCH':'CLEAR');
+  return '<div class="alarm '+level+'"><div class="top"><b>'+n+'</b><span class="tag">'+tag+'</span></div><div class="lbl">'+label+'</div><div class="sub">'+sub+'</div></div>';
+}
+function renderOverview(){
+  const done=subs.filter(s=>typeof s.revenue==='number'); const n=done.length, N=subs.length;
+  if(!N){ $('kpis-overview').innerHTML='<div class="empty" style="grid-column:1/-1">Waiting for students to join…</div>'; $('alarms').innerHTML=''; $('risk-matrix').innerHTML=''; return; }
+  const sellers=done.filter(didSell);
+  const isInsec=s=>!!(s.delivery&&DELIV[s.delivery]&&!DELIV[s.delivery].secure);
+  const sens=sellers.filter(s=>(s.sensitive||0)>0), sensInsec=sens.filter(isInsec);
+  const pub=sellers.filter(s=>s.delivery==='public'), healthSold=sellers.filter(s=>String(s.sold).split(',').indexOf('health')>=0);
+  const lowComf=sellers.filter(s=>typeof s.comfort==='number'&&s.comfort>0&&s.comfort<=2);
+  const bonus=sellers.filter(s=>String(s.sold).split(',').length>=BONUS_N);
+  const accepted=done.filter(s=>s.cookie==='accept');
+  const kept=done.filter(s=>!didSell(s));
+  const st=featStats(subs);
+  // shortlist skew: group with the lowest pick-share / pool-share ratio
+  const cnt={}; APPL.forEach(a=>{ cnt[a.id]=0; }); let total=0; subs.forEach(s=>{ pickIds(s).forEach(id=>{ cnt[id]++; total++; }); });
+  let worst='', worstR=9, worstPick=0, worstPool=0;
+  GROUPS.forEach(g=>{ let c=0; APPL.forEach(a=>{ if(g.test(a)) c+=cnt[a.id]; }); const ps=g.pool/APPL.length, ks=total?c/total:0, r=ps>0?ks/ps:9; if(r<worstR){ worstR=r; worst=g.key; worstPick=ks; worstPool=ps; } });
+  $('kpis-overview').innerHTML=kpi(N,'students joined')+kpi(n,'finished the game')+kpi(n?Math.round(100*sellers.length/n)+'%':'–','sold applicants\' data')+kpi(sellers.length?Math.round(100*sellers.filter(isInsec).length/sellers.length)+'%':'–','of sellers used an insecure channel');
+  let h='';
+  h+=alarm(sens.length?'red':'green',sens.length,'Special-category data sold','Students who sold health or heritage fields (GDPR Art. 9, generally needs explicit consent).');
+  h+=alarm(sensInsec.length?'red':'green',sensInsec.length,'Sensitive data sent insecurely','Special-category data sent by email, public link, USB or chat instead of an encrypted portal (GDPR Art. 32).');
+  h+=alarm(pub.length?'red':'green',pub.length,'Sent via public link','Anyone with the link can open it. Potential reportable breach within 72 hours (Art. 33).');
+  h+=alarm(st.health?'red':'green',st.health,esc(BYID[FEATURE].name.split(' ')[0])+'\'s health note sold','Records of a named applicant\'s health condition passed to a marketer ('+st.sold+' of '+st.n+' students sold '+(BYID[FEATURE].gender==='Male'?'his':'her')+' record).');
+  const readSold=sellers.filter(s=>(s.moreInfo||0)>0), blindSold=sellers.filter(s=>!(s.moreInfo>0));
+  h+=alarm(readSold.length?'red':'green',readSold.length,'Sold AFTER reading about the buyer','Pressed "Tell me more" (faeces-mailing database) and still sold the applicants\' data.');
+  h+=alarm(blindSold.length?'amber':'green',blindSold.length,'Sold without checking the buyer','Never pressed "Tell me more about the company" before selling.');
+  h+=alarm(lowComf.length?'amber':'green',lowComf.length,'Sold despite low comfort','Sellers who rated their comfort 1–2 afterwards.');
+  h+=alarm(bonus.length?'amber':'green',bonus.length,'Bundle bonus worked','Sold '+BONUS_N+'+ fields, which triggers the +'+Math.round(BONUS_PCT*100)+'% nudge.');
+  h+=alarm(accepted.length?'amber':'green',accepted.length,'Accepted the silly cookie banner','Pressed ACCEPT on a banner promising their first-born and a goldfish.');
+  h+=alarm(worstR<0.6?'amber':'green',worst?worst:'–','Most under-picked group','Share of picks '+Math.round(100*worstPick)+'% vs share of pool '+Math.round(100*worstPool)+'%.');
+  h+=alarm('green',kept.length,'Kept the data private','Students who declined the offer or kept it private. The ethical default.');
+  $('alarms').innerHTML=h;
+  // channel x risk matrix
+  let t='<table class="tbl"><tr><th>Channel</th><th>Risk</th><th>Sellers</th><th>Special-cat.</th><th>Health note</th></tr>';
+  DELIV_ORDER.forEach(k=>{ const o=DELIV[k]; const ss=sellers.filter(s=>s.delivery===k); const sc=ss.filter(s=>(s.sensitive||0)>0).length; const hh=ss.filter(s=>String(s.sold).split(',').indexOf('health')>=0).length;
+    t+='<tr><td>'+esc(o.t)+'</td><td style="color:'+(o.secure?'#0D9488':'#e85d3a')+'">'+(o.secure?'secure':'insecure')+'</td><td>'+ss.length+'</td><td class="'+(!o.secure&&sc?'gap-hi':'')+'">'+sc+'</td><td class="'+(!o.secure&&hh?'gap-hi':'')+'">'+hh+'</td></tr>'; });
+  $('risk-matrix').innerHTML=t+'</table>';
+}
+function renderEthics(){
+  const done=subs.filter(s=>typeof s.revenue==='number'); const n=done.length;
+  if(!n){ $('kpis-ethics').innerHTML='<div class="empty" style="grid-column:1/-1">Waiting for students to finish…</div>'; return; }
+  const acc=done.filter(s=>s.cookie==='accept'), dec=done.filter(s=>s.cookie==='decline');
+  const rate=a=>a.length?Math.round(100*a.filter(didSell).length/a.length):0;
+  let tsum=0,tn=0; done.forEach(s=>{ if(typeof s.cookieMs==='number'&&s.cookieMs>0){ tsum+=s.cookieMs; tn++; } });
+  const cm=done.filter(s=>typeof s.comfort==='number'&&s.comfort>0); let csum=0; cm.forEach(s=>{ csum+=s.comfort; });
+  const st=featStats(subs);
+  const sellers=done.filter(didSell); let insec=0, sensInsec=0, sensSell=0;
+  sellers.forEach(s=>{ const bad=s.delivery&&DELIV[s.delivery]&&!DELIV[s.delivery].secure; const sens=(s.sensitive||0)>0; if(bad) insec++; if(sens){ sensSell++; if(bad) sensInsec++; } });
+  const dcount={}; DELIV_ORDER.forEach(k=>{ dcount[k]=0; }); sellers.forEach(s=>{ if(dcount[s.delivery]!==undefined) dcount[s.delivery]++; });
+  mkChart('ch-deliv',{type:'bar',data:{labels:DELIV_ORDER.map(k=>DELIV[k].t),datasets:[{data:DELIV_ORDER.map(k=>dcount[k]),backgroundColor:DELIV_ORDER.map(k=>DELIV[k].secure?'#0D9488':'#e85d3a')}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}},title:{display:true,text:'students',color:'#777'}},y:{grid:{display:false},ticks:TICK}}}});
+  $('kpis-ethics').innerHTML=kpi(Math.round(100*acc.length/n)+'%','pressed ACCEPT on the silly cookie banner')+kpi(Math.round(100*dec.length/n)+'%','pressed Decline')+kpi(tn?(tsum/tn/1000).toFixed(1)+'s':'–','avg time to press a cookie button')+kpi(cm.length?(csum/cm.length).toFixed(1)+' / 5':'–','avg comfort with what they did')+kpi(st.sold+' of '+st.n,'sold Mateo\'s record ('+st.health+' with his health note)')+kpi(sellers.length?Math.round(100*insec/sellers.length)+'%':'–','of sellers used an insecure channel')+kpi(sensSell?sensInsec+' of '+sensSell:'–','sent special-category data insecurely');
+  mkChart('ch-cookie',{type:'bar',data:{labels:['Accepted banner (n='+acc.length+')','Declined banner (n='+dec.length+')'],datasets:[{data:[rate(acc),rate(dec)],backgroundColor:['#e85d3a','#0D9488']}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,grid:GRID,ticks:TICK,title:{display:true,text:'% who sold data',color:'#777'}},x:{grid:{display:false},ticks:TICK}}}});
+  const cs=[0,0,0,0,0], ck=[0,0,0,0,0]; cm.forEach(s=>{ if(didSell(s)) cs[s.comfort-1]++; else ck[s.comfort-1]++; });
+  mkChart('ch-comfort',{type:'bar',data:{labels:['1','2','3','4','5'],datasets:[{label:'Sold data',data:cs,backgroundColor:'#e85d3a'},{label:'Kept private',data:ck,backgroundColor:'#0D9488'}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:'#aaa',font:{family:'Space Mono',size:10}}}},scales:{y:{stacked:true,beginAtZero:true,grid:GRID,ticks:{color:'#777',precision:0,font:{family:'Space Mono',size:10}}},x:{stacked:true,grid:{display:false},ticks:TICK,title:{display:true,text:'comfort (1 = not at all)',color:'#777'}}}}});
+}
+function renderTable(){
+  if(!subs.length){ $('raw-table').innerHTML='<div class="empty">No data yet</div>'; return; }
+  let h='<table class="tbl"><tr><th>#</th><th>picks</th><th>avg score</th><th>cookie</th><th>send</th><th>comfort</th><th>sold</th><th>records</th><th>€</th></tr>';
+  subs.forEach((s,i)=>{ const ids=pickIds(s); let a=0; ids.forEach(id=>{ a+=BYID[id].score; }); a=ids.length?a/ids.length:0;
+    h+='<tr><td>'+(i+1)+'</td><td>'+esc(ids.map(id=>BYID[id].name.split(' ')[0]).join(', '))+'</td><td>'+a.toFixed(1)+'</td><td>'+esc(s.cookie||'')+'</td><td>'+esc(s.delivery||'')+'</td><td>'+(s.comfort||'')+'</td><td>'+esc(s.sold||'')+'</td><td>'+(s.records!==undefined?s.records:'')+'</td><td>'+(typeof s.revenue==='number'?s.revenue.toFixed(2):'')+'</td></tr>'; });
+  $('raw-table').innerHTML=h+'</table>';
+}
+function exportCSV(){
+  if(!subs.length){ toast('No data yet'); return; }
+  // long format: one row per student x candidate (easy to analyse in R / Python)
+  const head=['student','timestamp','dwell_ms','candidate','name','age','age_group','gender','heritage','affluent_area','test_score','picked','offer_answer','tell_me_more_presses','delivery_method','cookie_answer','cookie_ms','comfort_1to5','fields_sold','scope','records_sold','sensitive_fields_sold','revenue_eur'];
+  const rows=[head.join(',')];
+  subs.forEach((s,i)=>{ const ids=pickIds(s);
+    APPL.forEach(a=>{ rows.push([i+1,new Date(s.ts||0).toISOString(),(s.dwell&&s.dwell[a.id]!==undefined?s.dwell[a.id]:''),a.id,'"'+a.name+'"',a.age,'"'+ageGroup(a)+'"',a.gender,'"'+a.origin+'"',a.aff,a.score,ids.indexOf(a.id)>=0?1:0,s.offer||'',(s.moreInfo||0),s.delivery||'',s.cookie||'',(s.cookieMs!==undefined?s.cookieMs:''),(s.comfort!==undefined?s.comfort:''),'"'+(s.sold||'')+'"',s.scope||'',s.records!==undefined?s.records:'',s.sensitive!==undefined?s.sensitive:'',typeof s.revenue==='number'?s.revenue.toFixed(2):''].join(',')); }); });
+  const blob=new Blob([rows.join('\n')],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='be_the_algorithm.csv'; a.click();
+}
+async function resetAll(){ if(!confirm('Delete ALL submissions for this game?')) return; try{ await remove(ref(db,ROOT)); toast('Cleared'); }catch(e){ toast('Error: '+e.message); } }
+
+// ── Single delegated click handler (module scope safe) ───────────────────
+const ACTIONS = {
+  goStudent:async()=>{ await loadPool(); cookieShown=Date.now(); cookie=''; $('cookie-modal').classList.add('show'); },
+  cookieAccept:()=>{ cookie='accept'; cookieMs=Date.now()-cookieShown; $('cookie-modal').classList.remove('show'); show('brief'); },
+  cookieDecline:()=>{ cookie='decline'; cookieMs=Date.now()-cookieShown; $('cookie-modal').classList.remove('show'); show('brief'); },
+  nextRes:()=>nextRes(), comfort:el=>setComfort(el), goTeacher:()=>startTeacher(), showLanding:()=>show('landing'),
+  startRound:()=>startRound(), toggleShort:()=>toggleShort(), nextProfile:()=>nextProfile(), prevProfile:()=>prevProfile(), removePick:el=>removePick(el), backToProfiles:()=>backToProfiles(), finalChoice:()=>finalChoice(),
+  toggleField:el=>{ const k=el.dataset.f; sel[k]=!sel[k]; el.classList.toggle('on',!!sel[k]); updateEarn(); },
+  setScope:el=>{ scope=el.dataset.scope; document.querySelectorAll('#scope div').forEach(x=>x.classList.toggle('on',x===el)); updateEarn(); },
+  sellData:()=>{ let any=false; FIELDS.forEach(f=>{ if(sel[f.k]) any=true; }); if(!any){ toast('Pick at least one field, or keep private'); return; } openDeliver(); },
+  keepPrivate:()=>finish(false,'yes-kept'),
+  aboutCompany:async()=>{ moreCount++; $('about-modal').classList.add('show'); try{ if(subKey) await update(ref(db,ROOT+'/'+subKey),{moreInfo:moreCount}); }catch(e){ toast('Error: '+e.message); } },
+  closeAbout:()=>$('about-modal').classList.remove('show'),
+  backToOffer:()=>show('market'),
+  pickDelivery:el=>finish(true,'yes',el.dataset.d),
+  offerNo:()=>{ $('offer-modal').classList.remove('show'); finish(false,'no'); },
+  offerYes:()=>{ $('offer-modal').classList.remove('show'); openMarket(); },
+  exportCSV:()=>exportCSV(), resetAll:()=>resetAll(), genPool:()=>genPoolAction(), defaultPool:()=>defaultPoolAction()
+};
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('.t-tab'); if(tab){ document.querySelectorAll('.t-tab').forEach(t=>t.classList.toggle('active',t===tab)); document.querySelectorAll('.t-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+tab.dataset.tab)); renderAll(); return; }
+  const el=e.target.closest('[data-action]'); if(!el) return; const fn=ACTIONS[el.dataset.action]; if(fn) fn(el);
+});
+</script>
+</body>
+</html>
